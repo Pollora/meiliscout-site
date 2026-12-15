@@ -10,7 +10,7 @@ import { features, latestVersion, repo, tones } from '../lib/site';
 import contributors from '../data/contributors.json';
 
 const pages = await features();
-const ticker = ['Typo tolerance', 'WP_Query', 'Facets with live counts', 'Instant suggestions', 'Search weights', 'Zero-downtime reindexing', 'Hybrid search', 'Polylang and WPML', 'WooCommerce and ACF', 'Open source'];
+const ticker = ['WP_Query', 'Facets with live counts', 'Instant suggestions', 'Search weights', 'Zero-downtime reindexing', 'Hybrid search', 'Polylang and WPML', 'WooCommerce and ACF', 'Open source'];
 const version = await latestVersion();
 const faq = [
 	['Is MeiliScout free?', 'Yes. The plugin is open source under the MIT licence. You need a Meilisearch server: you can host it yourself or use Meilisearch Cloud.'],
@@ -24,10 +24,10 @@ const schema = [
 	{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<Site title="MeiliScout: the Meilisearch plugin for WordPress" description="Fast, typo-tolerant search for WordPress with Meilisearch: WP_Query, faceted listings and instant suggestions. Open source." og="index" schema={schema}>
+<Site title="MeiliScout: the Meilisearch plugin for WordPress" description="Meilisearch for WordPress: WP_Query answered exactly, faceted listings, search weights and instant suggestions, without changing your theme. Open source." og="index" schema={schema}>
 	<section class="hero">
 		<div class="wrap">
-			<h1>Meilisearch for WordPress, <em>even with typos</em></h1>
+			<h1>Meilisearch for WordPress, <em>without changing your theme</em></h1>
 			<div class="hero__in">
 				<div class="hero__text">
 					<p>Instant search, faceted listings and <code>WP_Query</code> answered by Meilisearch. Your theme keeps working, and when Meilisearch cannot give the exact answer, MySQL does.</p>
@@ -128,8 +128,8 @@ const schema = [
 
 	<section class="block block--magenta end">
 		<div class="wrap">
-			<h2 class="end__title">Typos? <span>Found.</span></h2>
-			<p class="end__lead">Install the plugin, paste your Meilisearch URL and key, and index. Your searches stop missing.</p>
+			<h2 class="end__title">Same theme. <span>Better search.</span></h2>
+			<p class="end__lead">Install the plugin, paste your Meilisearch URL and key, and index. Your site gets a search engine, and your theme keeps working.</p>
 			<div class="end__actions">
 				<Install />
 				<a class="btn btn--paper" href="/docs/configuration/">Configuration guide</a>
