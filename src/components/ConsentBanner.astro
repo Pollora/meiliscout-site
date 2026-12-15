@@ -17,6 +17,8 @@
 		function init() {
 			var banner = document.getElementById('ms-consent');
 			if (!banner) return;
+			// In the docs it sits inside Starlight's content, whose stacking context the sidebar covers: attach it to the body.
+			if (banner.parentElement !== document.body) document.body.appendChild(banner);
 			var consent = (window as any).meiliscoutConsent;
 			if (!consent.stored) banner.hidden = false;
 			banner.addEventListener('click', function (e) {
