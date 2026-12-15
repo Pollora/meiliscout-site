@@ -1,21 +1,21 @@
 ---
 order: 1
 nav: WP_Query
-title: WP_Query on Meilisearch, with MySQL's answer
+title: WP_Query on Meilisearch, with MySQL as the safety net
 seoTitle: "WP_Query with Meilisearch in WordPress | MeiliScout"
-description: "Serve WP_Query and get_terms() from Meilisearch without changing your theme. Same posts, same order, same totals, or MySQL answers instead."
-summary: The same posts, order and totals as MySQL, or MySQL answers and says why.
+description: "Serve WP_Query and get_terms() from Meilisearch without changing your theme. Exact where it can be, MySQL where it can't, with the reason recorded."
+summary: Meilisearch where it's exact, MySQL where it isn't, and the reason recorded.
 doc: /docs/wp-query/
 docLabel: See every argument covered
 ---
 
 ## Translate or fall back
 
-Every argument of a query is either translated faithfully to Meilisearch, or the whole query runs on MySQL and the reason is recorded. MeiliScout never answers a query with a clause left out.
+Every argument of a query is either translated exactly to Meilisearch, or the whole query runs on MySQL and the reason is recorded. MeiliScout never answers a query with a clause left out.
 
 Posts are loaded from the database, so your templates receive ordinary `WP_Post` objects. `found_posts` and `max_num_pages` are the ones WordPress would have computed.
 
-One difference is on purpose: a text search (`s`) is ranked by relevance and forgives typos, so its results are not ordered as a MySQL `LIKE` would order them.
+One difference is on purpose: a text search (`s`) is ranked by relevance, so its results are not ordered as a MySQL `LIKE` would order them. Meilisearch's ranking is the reason you use it.
 
 ## Nothing to rewrite
 

@@ -14,23 +14,23 @@ const ticker = ['WP_Query', 'Facets with live counts', 'Instant suggestions', 'S
 const version = await latestVersion();
 const faq = [
 	['Is MeiliScout free?', 'Yes. The plugin is open source under the MIT licence. You need a Meilisearch server: you can host it yourself or use Meilisearch Cloud.'],
-	['Will it change what my site shows?', 'A query is answered by Meilisearch only when every one of its arguments can be translated faithfully. Otherwise it runs on MySQL, and the reason is recorded. Site search is the exception to identical results: Meilisearch ranks by relevance and forgives typos, which is the point.'],
+	['Will it change what my site shows?', 'Filters, sorting and meta queries give the right result every time: Meilisearch answers only when every argument can be translated exactly, otherwise MySQL does, with the reason recorded. Text search is different on purpose: Meilisearch ranks by relevance, which is why you install it.'],
 	['Do I need Pollora or Laravel?', 'No. MeiliScout is a WordPress plugin. It installs from a zip or with Composer, and also fits Pollora and Bedrock projects.'],
 	['What are the requirements?', 'PHP 8.3 or later, WordPress 6.6 or later (6.9 for the filterable listings) and a Meilisearch 1.x instance with an admin key.'],
 	['Does it work with WooCommerce and ACF?', 'Products are a post type like any other, and ACF, Meta Box and WooCommerce fields are listed by name. Repeater and flexible content fields are not listed by name yet.'],
 ];
 const schema = [
-	{ '@type': 'SoftwareApplication', name: 'MeiliScout', applicationCategory: 'DeveloperApplication', operatingSystem: 'WordPress', description: 'Meilisearch plugin for WordPress.', url: Astro.site?.href, downloadUrl: `${repo}/releases/latest`, ...(version && { softwareVersion: version }), license: `${repo}/blob/main/LICENSE`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Organization', name: 'Pollora', url: 'https://pollora.dev' } },
+	{ '@type': 'SoftwareApplication', name: 'MeiliScout', applicationCategory: 'DeveloperApplication', operatingSystem: 'WordPress', description: 'Open source WordPress plugin that connects your site to Meilisearch: indexing, WP_Query, listings, suggestions and search weights.', url: Astro.site?.href, downloadUrl: `${repo}/releases/latest`, ...(version && { softwareVersion: version }), license: `${repo}/blob/main/LICENSE`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Organization', name: 'Pollora', url: 'https://pollora.dev' } },
 	{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<Site title="MeiliScout: the Meilisearch plugin for WordPress" description="Meilisearch for WordPress: WP_Query answered exactly, faceted listings, search weights and instant suggestions, without changing your theme. Open source." og="index" schema={schema}>
+<Site title="MeiliScout: Meilisearch for WordPress" description="Instant, relevant search for WordPress, powered by Meilisearch. Faceted listings, search weights and suggestions, and your theme keeps working. Open source." og="index" schema={schema}>
 	<section class="hero">
 		<div class="wrap">
 			<h1>Meilisearch for WordPress, <em>without changing your theme</em></h1>
 			<div class="hero__in">
 				<div class="hero__text">
-					<p>Instant search, faceted listings and <code>WP_Query</code> answered by Meilisearch. Your theme keeps working, and when Meilisearch cannot give the exact answer, MySQL does.</p>
+					<p>Instant, relevant search, faceted listings and suggestions, powered by Meilisearch. Your theme keeps working: where Meilisearch can’t answer exactly, MySQL does.</p>
 					<Install />
 					<p class="hero__links"><a class="btn" href="/docs/">Read the documentation</a><a href={`${repo}/releases/latest`}>or download the zip{version && ` (${version})`}</a></p>
 				</div>
@@ -66,8 +66,8 @@ const schema = [
 	<section class="block block--paper">
 		<div class="wrap split">
 			<div class="reveal">
-				<h2 class="shout">It never drops a query clause</h2>
-				<p class="lead">A query is translated faithfully, or it runs on MySQL with the reason written down. You find out from the admin, a response header or Query Monitor, not from a visitor.</p>
+				<h2 class="shout">Meilisearch where it’s exact. MySQL where it isn’t.</h2>
+				<p class="lead">Your theme keeps working. A query is translated exactly, or MySQL answers it and the reason is written down. You find out from the admin, a response header or Query Monitor, not from a visitor.</p>
 				<p><a class="btn" href="/features/wp-query/">How WP_Query is served</a></p>
 			</div>
 			<Fallback />
@@ -78,11 +78,11 @@ const schema = [
 		<article class="card card--violet">
 			<div class="wrap card__in">
 				<div>
-					<h2 class="shout">You decide what comes first</h2>
-					<p>Give each field a weight per post type, run a search next to the sliders and see which field ranked each result before you save.</p>
-					<p><a class="btn btn--paper" href="/features/relevance/">Search weights</a></p>
+					<h2 class="shout">You decide what ranks first.</h2>
+					<p>Weight every field, then test the ranking live. Titles before content, excerpts, terms, ACF and Meta Box fields: set it per post type and see why each result ranked where it did, before you save.</p>
+					<p><a class="btn btn--paper" href="/features/relevance/">How weights work</a></p>
 				</div>
-				<Shot name="home-weights.jpg" alt="The search weights screen of MeiliScout: a slider per field and a live test of the ranking" sizes="(min-width: 62rem) 44rem, calc(100vw - 2.5rem)" />
+				<Shot name="home-weights.jpg" alt="The search weights screen of MeiliScout: weight every field per post type and test the ranking live" sizes="(min-width: 62rem) 44rem, calc(100vw - 2.5rem)" />
 			</div>
 		</article>
 		<article class="card card--pink">

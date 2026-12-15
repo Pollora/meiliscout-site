@@ -17,7 +17,7 @@ const cases = [
 		{cases.map(([, code, served, reason], i) => (
 			<div data-case={i} class:list={['fall__case', { 'is-served': served }]} hidden={i !== 0}>
 				<pre><code>{`new WP_Query([\n    'use_meilisearch' => true,\n    ${code},\n]);`}</code></pre>
-				<p><strong>{served ? 'Meilisearch' : 'MySQL'}</strong>{served ? <span>{reason}</span> : <span>Same results as usual. Reason recorded: <code>{reason}</code></span>}</p>
+				<p><strong>{served ? 'Meilisearch' : 'MySQL'}</strong>{served ? <span>{reason}</span> : <span>MySQL answered, as before. Reason recorded: <code>{reason}</code></span>}</p>
 			</div>
 		))}
 	</div>

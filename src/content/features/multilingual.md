@@ -11,7 +11,7 @@ docLabel: How languages work
 
 ## Queries in the right language
 
-On Polylang and WPML sites, a query served by Meilisearch is filtered by language as WordPress would filter it. What cannot be translated faithfully runs on MySQL.
+On Polylang and WPML sites, a query served by Meilisearch is filtered by language as WordPress would filter it. What cannot be translated exactly runs on MySQL.
 
 ## Listings translated, not duplicated
 

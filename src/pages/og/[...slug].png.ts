@@ -14,7 +14,7 @@ const logo = `data:image/svg+xml;base64,${file('src/assets/brand/logo-dark.svg')
 const h = (type: string, style: object, children?: unknown, props: object = {}) => ({ type, props: { style, children, ...props } });
 
 export const getStaticPaths = (async () => {
-	const titles: Record<string, string> = { index: 'Meilisearch for WordPress, without surprises.', features: 'What MeiliScout does' };
+	const titles: Record<string, string> = { index: 'Meilisearch for WordPress, without changing your theme.', features: 'What MeiliScout does' };
 	for (const p of await getCollection('features')) titles[`features/${p.id}`] = p.data.title;
 	for (const d of await getCollection('docs')) titles[d.id] = d.data.title;
 	return Object.entries(titles).map(([slug, title]) => ({ params: { slug }, props: { title } }));

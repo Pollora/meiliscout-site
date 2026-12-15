@@ -1,19 +1,19 @@
 ---
 order: 4
-nav: Relevance
-title: Choose what your WordPress search finds first
-seoTitle: "WordPress search relevance and field weights | MeiliScout"
-description: "Weigh titles, content, terms and custom fields per post type, test the ranking live before saving. ACF, Meta Box and WooCommerce fields by name."
-summary: Weights per field and post type, tried live before you save.
+nav: Search weights
+title: You decide what ranks first
+seoTitle: "Search weights for WordPress | MeiliScout"
+description: "Weight titles, content, terms and custom fields per post type, then test the ranking live before you save. ACF, Meta Box and WooCommerce fields by name."
+summary: Weight every field, then test the ranking live.
 doc: /docs/weights-guide/
 docLabel: Tune weights step by step
 ---
 
-## A slider per field
+## Weight every field
 
-For each post type, set how much the title, excerpt, content, terms and each indexed custom field count, from 0 to 10. A weight of 0 takes the field out of the search.
+For each post type, decide how much the title, excerpt, content, terms and each indexed custom field count, from 0 to 10. A weight of 0 takes the field out of the search.
 
-Type a query next to the sliders: the results show which field ranked each one. Move a slider and the order changes before anything is saved.
+Type a query next to the weights: the results show which field ranked each one. Change a weight and the order changes before anything is saved.
 
 ## Fields by their names
 
