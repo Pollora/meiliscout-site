@@ -3,7 +3,7 @@
  * pre-emit critique: P4 H4 E4 S5 R4 V4
  */
 .hero { padding-block: 2rem 4.5rem; }
-.hero h1 { font-size: clamp(2.6rem, 7.6vw, 6.6rem); line-height: 1; letter-spacing: -0.02em; max-width: 16ch; margin-bottom: 2.5rem; overflow-wrap: normal; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 24ch; text-wrap: balance; margin-bottom: 2.5rem; overflow-wrap: normal; }
 .hero h1 em { font-style: normal; display: block; }
 .hero__in { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 64rem) { .hero__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; } }
