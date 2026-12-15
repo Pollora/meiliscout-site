@@ -7,6 +7,7 @@ import Shot from '../components/Shot.astro';
 import SearchDemo from '../components/SearchDemo.astro';
 import '../styles/home.css';
 import { features, latestVersion, repo, tones } from '../lib/site';
+import contributors from '../data/contributors.json';
 
 const pages = await features();
 const ticker = ['Typo tolerance', 'WP_Query', 'Facets with live counts', 'Instant suggestions', 'Search weights', 'Zero-downtime reindexing', 'Hybrid search', 'Polylang and WPML', 'WooCommerce and ACF', 'Open source'];
@@ -133,6 +134,37 @@ const schema = [
 				<Install />
 				<a class="btn btn--paper" href="/docs/configuration/">Configuration guide</a>
 				<a class="end__link" href="/docs/">All the docs</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="block block--tint give" aria-labelledby="give-title">
+		<div class="wrap give__grid">
+			<div class="give__intro">
+				<h2 class="shout" id="give-title">Built in the open</h2>
+				<p>MeiliScout is MIT-licensed and written in public. A bug report with the steps to reproduce it, a fix, a translation or a clearer paragraph in the docs all help, whatever your size of project.</p>
+				<div class="give__actions">
+					<a class="btn" href={`${repo}/issues/new`}>Report a bug</a>
+					<a class="btn btn--paper" href={`${repo}/pulls`}>Open a pull request</a>
+					<a class="end__link give__link" href={`${repo}/issues`}>Browse the issues</a>
+				</div>
+			</div>
+			<div>
+				<h3 class="give__count">{contributors.length} people have shipped code</h3>
+				<ul class="crew">
+					{contributors.map((c) => (
+						<li class="crew__item">
+							<a href={c.url} rel="noopener">
+								<img src={`/contributors/${c.login}.png`} alt="" width="72" height="72" loading="lazy" decoding="async" />
+								<b>{c.login}</b>
+								<span>{c.commits} {c.commits === 1 ? 'commit' : 'commits'}</span>
+							</a>
+						</li>
+					))}
+					<li class="crew__item crew__item--you">
+						<a href={`${repo}/pulls`} rel="noopener"><span class="crew__plus" aria-hidden="true">+</span><b>You?</b><span>Your first commit</span></a>
+					</li>
+				</ul>
 			</div>
 		</div>
 	</section>
