@@ -2,6 +2,7 @@
 // Who counts: anyone with a merged pull request or a commit linked to their account, bots and the
 // maintainers listed in EXCLUDE left out. (The contributors endpoint alone misses people whose commits
 // use an e-mail that is not tied to their GitHub account, but whose pull requests were merged.)
+// The list is alphabetical and carries no counts: it must not rank anyone.
 // The avatars are served by the site itself (the CSP allows no third-party images).
 // On any network failure the files already committed are kept and the build goes on.
 import { writeFile, mkdir } from 'node:fs/promises';
@@ -26,7 +27,7 @@ try {
 		if (prs.length < 100) break;
 	}
 
-	const list = [...people.values()].filter((p) => !EXCLUDE.has(p.login)).sort((a, b) => b.prs - a.prs || b.commits - a.commits || a.login.localeCompare(b.login));
+	const list = [...people.values()].filter((p) => !EXCLUDE.has(p.login)).sort((a, b) => a.login.toLowerCase().localeCompare(b.login.toLowerCase()));
 	await mkdir('public/contributors', { recursive: true });
 	const out = [];
 	for (const p of list) {
@@ -34,7 +35,7 @@ try {
 		if (!img.ok) throw new Error(`avatar of ${p.login}: ${img.status}`);
 		await writeFile(`public/contributors/${p.login}.png`, Buffer.from(await img.arrayBuffer()));
 		const profile = await api(`/users/${p.login}`);
-		out.push({ login: p.login, name: profile.name ?? null, prs: p.prs, commits: p.commits, url: p.url });
+		out.push({ login: p.login, name: profile.name ?? null, url: p.url });
 	}
 	await writeFile('src/data/contributors.json', JSON.stringify(out, null, '\t') + '\n');
 	console.log(`sync-contributors: ${out.length} contributors`);

@@ -1,51 +1,37 @@
 [
 	{
+		"login": "aboussemart",
+		"name": null,
+		"url": "https://github.com/aboussemart"
+	},
+	{
+		"login": "chermant",
+		"name": null,
+		"url": "https://github.com/chermant"
+	},
+	{
 		"login": "Loubal70",
 		"name": "Louis BOULANGER",
-		"prs": 5,
-		"commits": 25,
 		"url": "https://github.com/Loubal70"
 	},
 	{
 		"login": "nmetahri",
 		"name": "METAHRI Nafaa",
-		"prs": 5,
-		"commits": 0,
 		"url": "https://github.com/nmetahri"
-	},
-	{
-		"login": "aboussemart",
-		"name": null,
-		"prs": 4,
-		"commits": 5,
-		"url": "https://github.com/aboussemart"
-	},
-	{
-		"login": "quentinhnrt",
-		"name": "Quentin",
-		"prs": 2,
-		"commits": 0,
-		"url": "https://github.com/quentinhnrt"
-	},
-	{
-		"login": "chermant",
-		"name": null,
-		"prs": 1,
-		"commits": 2,
-		"url": "https://github.com/chermant"
-	},
-	{
-		"login": "tlodyga",
-		"name": null,
-		"prs": 1,
-		"commits": 1,
-		"url": "https://github.com/tlodyga"
 	},
 	{
 		"login": "qhonnart-dot",
 		"name": "Quentin Honnart",
-		"prs": 0,
-		"commits": 2,
 		"url": "https://github.com/qhonnart-dot"
+	},
+	{
+		"login": "quentinhnrt",
+		"name": "Quentin",
+		"url": "https://github.com/quentinhnrt"
+	},
+	{
+		"login": "tlodyga",
+		"name": null,
+		"url": "https://github.com/tlodyga"
 	}
 ]

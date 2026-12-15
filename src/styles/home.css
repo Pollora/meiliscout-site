@@ -161,9 +161,9 @@
 .gh__who { display: grid; min-width: 0; }
 .gh__who b { overflow-wrap: anywhere; font: 800 1rem/1.2 var(--font-display); }
 .gh__who span { font: 500 0.85rem/1.3 var(--font-body); opacity: 0.75; }
-.gh__pill { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.7rem; border: 2px solid var(--ink); border-radius: 99px; background: var(--paper-2); font: 600 0.78rem/1.3 var(--font-mono); white-space: nowrap; }
-.gh__pill--merged { border-color: var(--violet); background: var(--violet); color: var(--on-ink); }
 .gh__foot { display: flex; align-items: center; gap: 0.7rem; padding: 0.95rem 1.2rem; border-top: 3px solid var(--ink); background: var(--mint); color: var(--ink); font-weight: 600; text-decoration: none; }
 .gh__foot:hover { background: var(--paper-2); }
 .gh__foot:focus-visible { outline: 3px solid var(--violet); outline-offset: -3px; }
-@media (max-width: 30rem) { .gh__row { grid-template-columns: auto minmax(0, 1fr); } .gh__pill { grid-column: 2; justify-self: start; } }
+@media (max-width: 30rem) { .gh__row { grid-template-columns: auto minmax(0, 1fr); } .gh__go { color: var(--violet); font: 800 1.2rem/1 var(--font-display); transition: transform 0.15s; }
+.gh__row:hover .gh__go { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) { .gh__go { transition: none; } }
