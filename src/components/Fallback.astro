@@ -1,0 +1,49 @@
+---
+// "Translate or fall back", one argument at a time. The reasons are the plugin's own (docs/WP_QUERY.md).
+const cases = [
+	['tax_query', "'tax_query' => [['taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => 'shoes']]", true, 'Served by Meilisearch.'],
+	['meta_query', "'meta_query' => [['key' => 'price', 'value' => 100, 'compare' => '<=', 'type' => 'NUMERIC']]", true, 'Served by Meilisearch, because the price field is indexed.'],
+	['a field not indexed', "'meta_query' => [['key' => 'stock_room', 'value' => 'B']]", false, 'unindexed_meta:stock_room'],
+	['drafts', "'post_status' => 'draft'", false, 'unindexed_status:draft'],
+	['perm', "'perm' => 'readable'", false, 'unsupported_arg:perm'],
+] as const;
+---
+<div class="fall" data-fall>
+	<fieldset>
+		<legend>Add an argument to the query</legend>
+		{cases.map(([label], i) => <label><input type="radio" name="case" value={i} checked={i === 0} /><span>{label}</span></label>)}
+	</fieldset>
+	<div class="fall__out" aria-live="polite">
+		{cases.map(([, code, served, reason], i) => (
+			<div data-case={i} class:list={['fall__case', { 'is-served': served }]} hidden={i !== 0}>
+				<pre><code>{`new WP_Query([\n    'use_meilisearch' => true,\n    ${code},\n]);`}</code></pre>
+				<p><strong>{served ? 'Meilisearch' : 'MySQL'}</strong>{served ? <span>{reason}</span> : <span>Same results as usual. Reason recorded: <code>{reason}</code></span>}</p>
+			</div>
+		))}
+	</div>
+</div>
+<script>
+	const root = document.querySelector<HTMLElement>('[data-fall]')!;
+	const radios = [...root.querySelectorAll<HTMLInputElement>('input')];
+	const show = () => {
+		const value = radios.find((r) => r.checked)!.value;
+		for (const el of root.querySelectorAll<HTMLElement>('[data-case]')) el.hidden = el.dataset.case !== value;
+	};
+	root.addEventListener('change', show);
+
+	// Once on screen, the cases go by in turn, one pass, until the visitor touches them
+	let timer = 0;
+	const stop = () => { clearInterval(timer); watcher.disconnect(); };
+	const watcher = new IntersectionObserver(([entry]) => {
+		if (!entry.isIntersecting || timer) return;
+		let i = 0;
+		timer = window.setInterval(() => {
+			i = (i + 1) % radios.length;
+			radios[i].checked = true;
+			show();
+			if (i === 0) stop();
+		}, 2400);
+	}, { threshold: 0.6 });
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) watcher.observe(root);
+	for (const type of ['pointerenter', 'focusin', 'pointerdown']) root.addEventListener(type, stop, { once: true });
+</script>

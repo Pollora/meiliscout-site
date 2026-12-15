@@ -1,0 +1,139 @@
+---
+import Site from '../layouts/Site.astro';
+import Install from '../components/Install.astro';
+import Listing from '../components/Listing.astro';
+import Fallback from '../components/Fallback.astro';
+import Shot from '../components/Shot.astro';
+import SearchDemo from '../components/SearchDemo.astro';
+import '../styles/home.css';
+import { features, latestVersion, repo, tones } from '../lib/site';
+
+const pages = await features();
+const ticker = ['Typo tolerance', 'WP_Query', 'Facets with live counts', 'Instant suggestions', 'Search weights', 'Zero-downtime reindexing', 'Hybrid search', 'Polylang and WPML', 'WooCommerce and ACF', 'Open source'];
+const version = await latestVersion();
+const faq = [
+	['Is MeiliScout free?', 'Yes. The plugin is open source under the MIT licence. You need a Meilisearch server: you can host it yourself or use Meilisearch Cloud.'],
+	['Will it change what my site shows?', 'A query is answered by Meilisearch only when every one of its arguments can be translated faithfully. Otherwise it runs on MySQL, and the reason is recorded. Site search is the exception to identical results: Meilisearch ranks by relevance and forgives typos, which is the point.'],
+	['Do I need Pollora or Laravel?', 'No. MeiliScout is a WordPress plugin. It installs from a zip or with Composer, and also fits Pollora and Bedrock projects.'],
+	['What are the requirements?', 'PHP 8.3 or later, WordPress 6.6 or later (6.9 for the filterable listings) and a Meilisearch 1.x instance with an admin key.'],
+	['Does it work with WooCommerce and ACF?', 'Products are a post type like any other, and ACF, Meta Box and WooCommerce fields are listed by name. Repeater and flexible content fields are not listed by name yet.'],
+];
+const schema = [
+	{ '@type': 'SoftwareApplication', name: 'MeiliScout', applicationCategory: 'DeveloperApplication', operatingSystem: 'WordPress', description: 'Meilisearch plugin for WordPress.', url: Astro.site?.href, downloadUrl: `${repo}/releases/latest`, ...(version && { softwareVersion: version }), license: `${repo}/blob/main/LICENSE`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, author: { '@type': 'Organization', name: 'Pollora', url: 'https://pollora.dev' } },
+	{ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Site title="MeiliScout: the Meilisearch plugin for WordPress" description="Fast, typo-tolerant search for WordPress with Meilisearch: WP_Query, faceted listings and instant suggestions. Open source." og="index" schema={schema}>
+	<section class="hero">
+		<div class="wrap">
+			<h1>Meilisearch for WordPress, <em>even with typos</em></h1>
+			<div class="hero__in">
+				<div class="hero__text">
+					<p>Instant search, faceted listings and <code>WP_Query</code> answered by Meilisearch. Your theme keeps working, and when Meilisearch cannot give the exact answer, MySQL does.</p>
+					<Install />
+					<p class="hero__links"><a class="btn" href="/docs/">Read the documentation</a><a href={`${repo}/releases/latest`}>or download the zip{version && ` (${version})`}</a></p>
+				</div>
+				<SearchDemo />
+			</div>
+		</div>
+	</section>
+
+	<div class="ticker-wrap"><div class="ticker">
+		<div class="ticker__run">
+			{[false, true].map((copy) => <ul aria-hidden={copy ? 'true' : undefined}>{ticker.map((t) => <li>{t}</li>)}</ul>)}
+		</div>
+		<label class="ticker__pause"><input type="checkbox" class="sr" /><span class="sr">Pause the scrolling list</span></label>
+	</div></div>
+
+	<section class="block block--mint">
+		<div class="wrap">
+			<h2 class="shout">Filterable listings, ready for search engines</h2>
+			<p class="lead">Tick a box below: the counts follow, and the view gets its own URL.</p>
+			<Listing />
+			<div class="facts">
+				<ul>
+					<li><b>One view, one URL</b> Other spellings are redirected, and the views worth indexing are real links.</li>
+					<li><b>Blocks or code</b> Build a listing in the editor, or in PHP, Blade and Twig.</li>
+					<li><b>No JavaScript needed</b> The filters are a form and the pages are links.</li>
+					<li><a class="btn btn--ink" href="/features/listings/">What listings do</a></li>
+				</ul>
+				<Shot name="listings-mobile-filters.jpg" alt="The filters of a MeiliScout listing in a sheet on a phone" sizes="17rem" class="phone" />
+			</div>
+		</div>
+	</section>
+
+	<section class="block block--paper">
+		<div class="wrap split">
+			<div class="reveal">
+				<h2 class="shout">It never drops a query clause</h2>
+				<p class="lead">A query is translated faithfully, or it runs on MySQL with the reason written down. You find out from the admin, a response header or Query Monitor, not from a visitor.</p>
+				<p><a class="btn" href="/features/wp-query/">How WP_Query is served</a></p>
+			</div>
+			<Fallback />
+		</div>
+	</section>
+
+	<section class="stack" aria-label="In the admin and on the site">
+		<article class="card card--violet">
+			<div class="wrap card__in">
+				<div>
+					<h2 class="shout">You decide what comes first</h2>
+					<p>Give each field a weight per post type, run a search next to the sliders and see which field ranked each result before you save.</p>
+					<p><a class="btn btn--paper" href="/features/relevance/">Search weights</a></p>
+				</div>
+				<Shot name="home-weights.jpg" alt="The search weights screen of MeiliScout: a slider per field and a live test of the ranking" sizes="(min-width: 62rem) 44rem, calc(100vw - 2.5rem)" />
+			</div>
+		</article>
+		<article class="card card--pink">
+			<div class="wrap card__in">
+				<div>
+					<h2 class="shout">Suggestions while visitors type</h2>
+					<p>Suggestions as visitors type, asked straight to Meilisearch: posts, products and terms, on your own search field.</p>
+					<p><a class="btn btn--ink" href="/features/search-suggestions/">Search suggestions</a></p>
+				</div>
+				<Shot name="autosuggest-desktop.jpg" alt="Suggestions of projects, articles and topics under a WordPress search field" sizes="(min-width: 62rem) 34rem, calc(100vw - 2.5rem)" class="shot--narrow" />
+			</div>
+		</article>
+		<article class="card card--ink">
+			<div class="wrap card__in">
+				<div>
+					<h2 class="shout">A guided setup, up to the first index</h2>
+					<p>A setup assistant opens on a new install: connect to Meilisearch, pick the content, watch it being indexed.</p>
+					<p><a class="btn" href="/features/indexing/">How indexing works</a></p>
+				</div>
+				<Shot name="home-setup.jpg" alt="The MeiliScout setup assistant choosing which content to make searchable" sizes="(min-width: 62rem) 44rem, calc(100vw - 2.5rem)" />
+			</div>
+		</article>
+	</section>
+
+	<section class="block block--paper">
+		<div class="wrap">
+			<h2 class="shout">Every feature, open source</h2>
+			<ul class="tiles">
+				{pages.map((p, i) => <li class={`tile tile--${tones[i % tones.length]} reveal`}><a href={`/features/${p.id}/`}><b>{p.data.nav}</b><span>{p.data.summary}</span></a></li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="block block--paper">
+		<div class="wrap faq-wrap">
+			<div class="faq-head">
+				<h2 class="shout">Questions</h2>
+				<p>Not here? <a href={`${repo}/issues`}>Ask on GitHub</a> or read the <a href="/docs/">documentation</a>.</p>
+			</div>
+			<div class="faq">{faq.map(([q, a], i) => <details class={`faq__item faq__item--${['pink', 'mint', 'violet', 'mint', 'pink'][i % 5]}`}><summary>{q}</summary><p>{a}</p></details>)}</div>
+		</div>
+	</section>
+
+	<section class="block block--magenta end">
+		<div class="wrap">
+			<h2 class="end__title">Typos? <span>Found.</span></h2>
+			<p class="end__lead">Install the plugin, paste your Meilisearch URL and key, and index. Your searches stop missing.</p>
+			<div class="end__actions">
+				<Install />
+				<a class="btn btn--paper" href="/docs/configuration/">Configuration guide</a>
+				<a class="end__link" href="/docs/">All the docs</a>
+			</div>
+		</div>
+	</section>
+</Site>

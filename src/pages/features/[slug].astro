@@ -1,0 +1,56 @@
+---
+import { render } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Shot from '../../components/Shot.astro';
+import '../../styles/features.css';
+import { features, tones } from '../../lib/site';
+
+export async function getStaticPaths() {
+	return (await features()).map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { data } = page;
+const { Content } = await render(page);
+const pages = await features();
+const at = pages.findIndex((p) => p.id === page.id);
+const tone = tones[at % tones.length];
+const prev = pages[at - 1];
+const next = pages[at + 1];
+const shots: Record<string, [string, string][]> = {
+	listings: [['listings-php-listing.jpg', 'A filterable listing with facets and result cards'], ['listings-editor-listing-settings.jpg', 'The Filterable listing block in the WordPress block editor'], ['listings-mobile-filters.jpg', 'The listing filters in a sheet on a phone']],
+	relevance: [['admin-search-weights.jpg', 'Search weights per field, with a live test']],
+	'search-suggestions': [['autosuggest-desktop.jpg', 'Search suggestions under a WordPress search field'], ['autosuggest-sheet.png', 'Suggestions in a full-screen sheet on a phone']],
+	indexing: [['setup-content.jpg', 'The setup assistant: choosing what to index'], ['admin-content-fields.jpg', 'Custom fields selected for indexing']],
+	admin: [['admin-overview.jpg', 'The MeiliScout overview screen'], ['admin-search-preview.jpg', 'The search preview screen']],
+	'wp-query': [['admin-settings-realtime-queries.jpg', 'The Queries settings: which WordPress queries Meilisearch answers']],
+};
+// Only the screenshots that exist: a missing one must not leave an empty band
+const present = Object.keys(import.meta.glob('../../assets/shots/*.{png,jpg}')).map((k) => k.split('/').pop());
+const gallery = (shots[page.id] ?? []).filter(([name]) => present.includes(name));
+const isPhone = ([name]: [string, string]) => name.includes('mobile') || name.includes('sheet');
+const paired = gallery.filter(isPhone).length > 0 && gallery.filter((g) => !isPhone(g)).length === 1;
+const breadcrumb = { '@type': 'BreadcrumbList', itemListElement: [['MeiliScout', '/'], ['Features', '/features/'], [data.nav, `/features/${page.id}/`]].map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(url, Astro.site).href })) };
+---
+<Site title={data.seoTitle} description={data.description} og={`features/${page.id}`} schema={[breadcrumb]}>
+	<header class="head" data-tone={tone}><div class="wrap">
+		<nav class="crumbs" aria-label="Breadcrumb"><a href="/features/">Features</a> <span aria-hidden="true">/</span> <span>{data.nav}</span></nav>
+		<h1>{data.title}</h1>
+		<p>{data.summary}</p>
+		<p class="head__go"><a class="btn" href={data.doc}>{data.docLabel}</a></p>
+	</div></header>
+	<div class="wrap article" data-tone={tone}>
+		<article class="prose">
+			<Content />
+		</article>
+		<aside>
+			<nav aria-label="All features"><ul>{pages.map((p) => <li><a href={`/features/${p.id}/`} aria-current={p.id === page.id ? 'page' : undefined}>{p.data.nav}</a></li>)}</ul></nav>
+		</aside>
+	</div>
+	{gallery.length > 0 && <section class="gallery-band" data-tone={tone}><div class:list={['wrap', 'gallery', { 'gallery--pair': paired }]}>{gallery.map(([name, alt]) => <Shot name={name} alt={alt} class={isPhone([name, alt]) ? 'shot--phone' : undefined} sizes={isPhone([name, alt]) ? '(min-width: 58rem) 24rem, 20rem' : paired ? '(min-width: 76rem) 50rem, calc(100vw - 2.5rem)' : undefined} />)}</div></section>}
+	<nav class="pn" aria-label="More features">
+		<div class="wrap pn__in">
+			{prev ? <a class="pn__card" data-tone={tones[(at - 1) % tones.length]} href={`/features/${prev.id}/`}><small>Previous</small><b>{prev.data.nav}</b><span>{prev.data.summary}</span></a> : <span></span>}
+			{next ? <a class="pn__card pn__card--next" data-tone={tones[(at + 1) % tones.length]} href={`/features/${next.id}/`}><small>Next</small><b>{next.data.nav}</b><span>{next.data.summary}</span></a> : <a class="pn__card pn__card--next" data-tone="pink" href={data.doc}><small>Keep going</small><b>Read the docs</b><span>Install it, connect Meilisearch, index your content.</span></a>}
+		</div>
+	</nav>
+</Site>

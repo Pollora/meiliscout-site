@@ -1,0 +1,11 @@
+---
+// A real screenshot of the plugin, in English, from src/assets/shots; nothing when it is not there.
+// `sizes` must say how wide the image is shown, or the browser takes a smaller file and blurs it.
+import { Image } from 'astro:assets';
+interface Props { name: string; alt: string; sizes?: string; eager?: boolean; class?: string }
+const { name, alt, sizes = '(min-width: 76rem) 74rem, calc(100vw - 2.5rem)', eager = false, class: className } = Astro.props;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.{png,jpg}', { eager: true });
+const shot = shots[`../assets/shots/${name}`]?.default;
+const widths = shot && [...[480, 800, 1200, 1600, 2000].filter((w) => w < shot.width), shot.width];
+---
+{shot && <figure class:list={['shot', className]}><Image src={shot} alt={alt} widths={widths} sizes={sizes} quality={90} loading={eager ? 'eager' : 'lazy'} /></figure>}

@@ -1,0 +1,76 @@
+/* Feature pages: each takes its colour from the tile it has on the home page */
+[data-tone='pink'] { --tone: var(--pink); --tone-fg: var(--ink); --edge: var(--ink); --tone-sh: var(--pink); }
+[data-tone='mint'] { --tone: var(--mint); --tone-fg: var(--ink); --edge: var(--ink); --tone-sh: var(--mint); }
+[data-tone='violet'] { --tone: var(--violet); --tone-fg: var(--on-ink); --edge: var(--ink); --tone-sh: var(--violet); }
+[data-tone='ink'] { --tone: var(--ink); --tone-fg: var(--on-ink); --edge: var(--pink); --tone-sh: var(--pink); }
+
+.head[data-tone] { background: var(--tone); color: var(--tone-fg); border-bottom: 6px solid var(--edge); padding-block: 2rem clamp(3rem, 6vw, 5rem); }
+.head[data-tone] h1 { max-width: 22ch; font-size: clamp(2.4rem, 6vw, 5rem); }
+.head[data-tone] p { color: inherit; font-size: clamp(1.15rem, 2vw, 1.5rem); max-width: 40rem; }
+.head[data-tone] a:not(.btn) { color: inherit; }
+.head[data-tone] .crumbs { color: inherit; font-weight: 600; }
+.head__go { margin-top: 2rem !important; }
+.head[data-tone] .btn { background: var(--ink); color: var(--on-ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--paper); font-weight: 700; transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
+.head[data-tone='ink'] .btn { background: var(--pink); color: var(--ink); border-color: var(--pink); box-shadow: 5px 5px 0 var(--on-ink); }
+.head[data-tone] .btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--paper); }
+.head[data-tone='ink'] .btn:hover { box-shadow: 7px 7px 0 var(--on-ink); }
+.head[data-tone] .btn:focus-visible { outline: 3px solid var(--tone-fg); outline-offset: 4px; }
+
+/* The reading column */
+.article[data-tone] { padding-block: clamp(3rem, 6vw, 5rem); }
+@media (min-width: 58rem) { .article[data-tone] { grid-template-columns: minmax(0, 46rem) 15rem; } .article[data-tone] aside { position: sticky; top: 2rem; align-self: start; } }
+.prose { font-size: 1.15rem; line-height: 1.7; }
+.prose h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin-top: 2.4em; }
+.prose h2::before { content: ''; display: block; width: 3.5rem; height: 0.7rem; margin-bottom: 0.9rem; background: var(--tone); border: 3px solid var(--ink); border-radius: 99px; }
+.prose h2:first-child { margin-top: 0; }
+.prose :not(pre) > code { background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; padding: 0.1em 0.35em; }
+.prose pre { border: 3px solid var(--ink) !important; border-radius: var(--radius-lg); box-shadow: 6px 6px 0 var(--tone-sh); font-size: 0.9rem; line-height: 1.6; }
+.prose ul { padding-left: 1.2rem; }
+.prose li { padding-left: 0.3rem; margin-block: 0.45rem; }
+.prose li::marker { content: '\25A0  '; color: var(--tone); }
+.prose[data-tone] li::marker, .article[data-tone='mint'] .prose li::marker { color: var(--ink); }
+.prose strong { font-weight: 700; }
+.article aside ul { border-left: 0; display: grid; gap: 0.35rem; }
+.article aside a { border: 2px solid transparent; border-radius: 99px; padding: 0.4rem 1rem; color: var(--text); font-weight: 600; transition: border-color 0.15s ease-out; }
+.article aside a:hover { border-color: var(--ink); }
+.article aside a[aria-current] { background: var(--tone); color: var(--tone-fg); border-color: var(--ink); box-shadow: none; }
+@media (max-width: 57.99rem) { .article aside ul { grid-auto-flow: column; overflow-x: auto; padding-bottom: 0.4rem; } .article aside a { white-space: nowrap; } }
+
+/* Screenshots */
+.gallery-band { background: var(--paper-2); padding-block: clamp(3rem, 6vw, 5rem); border-block: 3px solid var(--ink); }
+.gallery-band .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 3rem 2.5rem; padding-bottom: 0; align-items: start; }
+.gallery-band .shot:not(.shot--phone) { grid-column: 1 / -1; }
+.gallery-band .shot--phone { max-width: 20rem; justify-self: center; width: 100%; }
+.gallery-band .shot img { border: 3px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 10px 10px 0 var(--tone-sh); background: var(--paper); }
+
+/* Previous and next */
+.pn { padding-block: clamp(3rem, 6vw, 5rem); }
+.pn__in { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 46rem) { .pn__in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pn__card { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.6rem; border: 3px solid var(--ink); border-radius: var(--radius-lg); background: var(--tone); color: var(--tone-fg); text-decoration: none; box-shadow: 6px 6px 0 var(--ink); transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
+.pn__card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); color: var(--tone-fg); }
+.pn__card:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.pn__card small { font-weight: 700; }
+.pn__card b { font: 800 clamp(1.8rem, 3.6vw, 2.8rem)/1.05 var(--font-display); }
+.pn__card--next { text-align: right; }
+.pn__card--next b::after { content: ' \2192'; }
+.pn__card:not(.pn__card--next) b::before { content: '\2190 '; }
+
+/* The index: a row fills with its colour */
+.index { margin-top: 0; border-top: 3px solid var(--ink); }
+.index li { border-bottom: 3px solid var(--ink); }
+.index a { border-bottom: 0; padding: 1.5rem 1rem; transition: background-color 0.15s ease-out; position: relative; }
+.index li[data-tone] a:hover, .index li[data-tone] a:focus-visible { background: var(--tone); color: var(--tone-fg); outline-offset: -3px; }
+.index li[data-tone] a:hover b { color: inherit; }
+.index li[data-tone] a:hover span { color: inherit; }
+.index b { font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.1; display: flex; align-items: center; gap: 0.9rem; }
+.index b::before { content: ''; flex: none; width: 1.1rem; height: 1.1rem; border: 3px solid var(--ink); background: var(--tone); border-radius: 4px; }
+.index span { font-size: 1.1rem; }
+@media (min-width: 46rem) { .index a { grid-template-columns: 22rem minmax(0, 1fr); } }
+
+/* A desktop screenshot with its phone one: side by side, the phone centred against it */
+@media (min-width: 58rem) {
+	.gallery-band .gallery--pair { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
+	.gallery-band .gallery--pair .shot:not(.shot--phone) { grid-column: 1; }
+	.gallery-band .gallery--pair .shot--phone { grid-column: 2; max-width: 22rem; }
+}

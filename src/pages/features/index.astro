@@ -1,0 +1,12 @@
+---
+import Site from '../../layouts/Site.astro';
+import '../../styles/features.css';
+import { features, tones } from '../../lib/site';
+const pages = await features();
+---
+<Site title="MeiliScout features: search for WordPress" description="Everything MeiliScout does: WP_Query on Meilisearch, faceted listings, search suggestions, relevance, indexing, hybrid search and languages." og="features">
+	<header class="head" data-tone="pink"><div class="wrap"><h1>What MeiliScout does</h1><p>One plugin between WordPress and Meilisearch.</p></div></header>
+	<section class="band"><div class="wrap">
+		<ul class="index">{pages.map((p, i) => <li data-tone={tones[i % tones.length]}><a href={`/features/${p.id}/`}><b>{p.data.nav}</b><span>{p.data.summary}</span></a></li>)}</ul>
+	</div></section>
+</Site>

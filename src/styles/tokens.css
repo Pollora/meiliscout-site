@@ -1,0 +1,29 @@
+/* The palette of the MeiliScout admin and setup assistant, without its blurred lights. */
+:root {
+	--ink: #14002b;
+	--ink-2: #21004b;
+	--ink-3: #2b0f57;
+	--line-dark: #46287a;
+	--paper: #ffffff;
+	--paper-2: #f5f5fb;
+	--line: #e1e0ee;
+	--text: #21004b;
+	--muted: #4f4b75;
+	--on-ink: #ffffff;
+	--on-ink-muted: #c9b6ee;
+	--magenta: #c81f74;
+	--magenta-hover: #a8175f;
+	--pink: #ff5caa;
+	--violet: #7c5cff;
+	--violet-deep: #5b3fd6;
+	--mint: #38e1b4;
+	--mint-ink: #12664d;
+	--mint-wash: #e2f8f1;
+	--amber-ink: #7a4a00;
+	--amber-wash: #fff1d6;
+	--font-display: 'Gabarito Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-body: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+	--radius: 8px;
+	--radius-lg: 14px;
+}

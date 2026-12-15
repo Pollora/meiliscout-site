@@ -1,0 +1,100 @@
+---
+// The typo tolerance of Meilisearch, played in the browser on a few titles: its own rule (one typo
+// from 5 letters, two from 9). No Meilisearch behind it, and the caption says so.
+const titles = ['How search shapes a redesign', 'Faceted search without the slow queries', 'Searching a catalogue of ten thousand products', 'Block themes and search', 'What visitors type, and what they mean', 'A faster archive page', 'Measuring what a listing really costs', 'Harbour Museum: a new website', 'Kiln Ceramics: a searchable catalogue', 'Northside Clinic: online booking', 'Riverside Festival: ticket sales', 'Accessibility is part of the design'];
+const first = [titles[0], titles[1], titles[2], titles[3]];
+---
+<figure class="finder" data-finder>
+	<label class="finder__field">
+		<span class="sr">Search, with typos if you like</span>
+		<input type="search" value="serach" autocomplete="off" spellcheck="false" />
+		<button type="button" data-pause hidden>Pause</button>
+	</label>
+	<ol class="finder__hits" data-hits data-titles={JSON.stringify(titles)}>
+		{first.map((t) => <li>{t}</li>)}
+	</ol>
+	<p class="finder__none" data-none hidden>Nothing close enough. Try “facetted” or “catalog”.</p>
+	<figcaption>Type your own, mistakes included. A simulation of Meilisearch’s typo tolerance.</figcaption>
+</figure>
+<script>
+	const root = document.querySelector<HTMLElement>('[data-finder]')!;
+	const input = root.querySelector('input')!;
+	const list = root.querySelector<HTMLElement>('[data-hits]')!;
+	const pause = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+	const titles: string[] = JSON.parse(list.dataset.titles!);
+
+	// Edits between two words, a swap of two letters counting as one
+	function distance(a: string, b: string) {
+		const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+		for (let j = 1; j <= b.length; j++) d[0][j] = j;
+		for (let i = 1; i <= a.length; i++)
+			for (let j = 1; j <= b.length; j++) {
+				d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + Number(a[i - 1] !== b[j - 1]));
+				if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+			}
+		return d[a.length][b.length];
+	}
+	// How far a typed word is from the start of a title's word, or null when too far
+	function typos(typed: string, word: string) {
+		const allowed = typed.length >= 9 ? 2 : typed.length >= 5 ? 1 : 0;
+		const best = Math.min(...[-1, 0, 1].map((n) => distance(typed, word.slice(0, typed.length + n))));
+		return best <= allowed ? best : null;
+	}
+	function search() {
+		const typed = input.value.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+		const hits = titles.flatMap((title) => {
+			const parts = title.split(/([A-Za-z0-9]+)/);
+			let score = 0;
+			const marked = new Set<number>();
+			for (const t of typed) {
+				let best: [number, number] | undefined;
+				parts.forEach((p, i) => {
+					const n = i % 2 ? typos(t, p.toLowerCase()) : null;
+					if (n !== null && (!best || n < best[0])) best = [n, i];
+				});
+				if (!best) return [];
+				score += best[0];
+				marked.add(best[1]);
+			}
+			return typed.length ? [{ parts, marked, score }] : [];
+		}).sort((a, b) => a.score - b.score).slice(0, 4);
+
+		// A result already there stays in place: only one that enters the list slides in
+		const shown = new Map([...list.children].map((li) => [li.textContent, li]));
+		list.replaceChildren(...hits.map(({ parts, marked }) => {
+			const li = shown.get(parts.join('')) ?? document.createElement('li');
+			li.replaceChildren(...parts.map((p, i) => {
+				if (!marked.has(i)) return p;
+				const mark = document.createElement('mark');
+				mark.textContent = p;
+				return mark;
+			}));
+			return li;
+		}));
+		root.querySelector<HTMLElement>('[data-none]')!.hidden = hits.length > 0 || !typed.length;
+	}
+
+	// The field types by itself until someone takes it over
+	const words = ['serach', 'facetted', 'catalouge', 'acessibility', 'boking'];
+	let timer = 0;
+	let word = 0;
+	let length = words[0].length;
+	let erasing = true;
+	function step() {
+		length += erasing ? -1 : 1;
+		if (length === 0) { erasing = false; word = (word + 1) % words.length; }
+		input.value = words[word].slice(0, length);
+		let wait = erasing ? 45 : 110;
+		// The results change once a word is whole, not at each letter: the list would flicker
+		if (!erasing && length === words[word].length) { search(); erasing = true; wait = 2200; }
+		timer = window.setTimeout(step, wait);
+	}
+	function stop() { clearTimeout(timer); timer = 0; pause.textContent = 'Play'; }
+	function play() { pause.textContent = 'Pause'; timer = window.setTimeout(step, 1800); }
+
+	search();
+	input.addEventListener('input', () => { stop(); search(); });
+	input.addEventListener('focus', () => { stop(); input.select(); });
+	pause.addEventListener('click', () => (timer ? stop() : play()));
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { pause.hidden = false; play(); }
+</script>
