@@ -8,7 +8,8 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 
 const REPO = 'Pollora/MeiliScout';
-const EXCLUDE = new Set(['ogorzalka']);
+// ogorzalka maintains the project; qhonnart-dot is the same person as quentinhnrt, who stays on the list.
+const EXCLUDE = new Set(['ogorzalka', 'qhonnart-dot']);
 const headers = { 'User-Agent': 'meiliscout-site', ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) };
 const api = async (path) => {
 	const res = await fetch(`https://api.github.com${path}`, { headers });

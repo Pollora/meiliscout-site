@@ -141,29 +141,26 @@
 }
 .tile a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
-/* Contribute: a GitHub-style contributors list */
-.give__grid { display: grid; gap: 3rem 4rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+/* Contribute */
+.give { overflow: hidden; }
+.give__grid { display: grid; gap: 3rem 4rem; grid-template-columns: minmax(0, 1fr); align-items: center; }
 @media (min-width: 62rem) { .give__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.give__mark { display: block; margin-bottom: 1.4rem; color: var(--ink); }
 .give__intro p { margin-top: 1.4rem; max-width: 34rem; font-size: clamp(1.05rem, 1.6vw, 1.2rem); }
 .give__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .gh-btn { display: inline-flex; align-items: center; gap: 0.55rem; }
 .gh-ico { flex: none; }
-.gh { background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 8px 8px 0 var(--violet); overflow: hidden; }
-.gh__head { display: flex; align-items: center; gap: 0.6rem; padding: 0.9rem 1.2rem; background: var(--ink); color: var(--on-ink); }
-.gh__head h3 { margin: 0; font: 800 1.1rem/1 var(--font-display); color: inherit; }
-.gh__count { min-width: 1.6rem; padding: 0.15rem 0.5rem; border-radius: 99px; background: var(--pink); color: var(--ink); font: 700 0.8rem/1.3 var(--font-mono); text-align: center; }
-.gh__list { list-style: none; margin: 0; padding: 0; }
-.gh__list li + li { border-top: 2px solid var(--paper-2); }
-.gh__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; padding: 0.8rem 1.2rem; color: var(--ink); text-decoration: none; }
-.gh__row:hover { background: var(--paper-2); }
-.gh__row:focus-visible { outline: 3px solid var(--violet); outline-offset: -3px; }
-.gh__row img { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid var(--ink); object-fit: cover; background: var(--paper-2); }
-.gh__who { display: grid; min-width: 0; }
-.gh__who b { overflow-wrap: anywhere; font: 800 1rem/1.2 var(--font-display); }
-.gh__who span { font: 500 0.85rem/1.3 var(--font-body); opacity: 0.75; }
-.gh__foot { display: flex; align-items: center; gap: 0.7rem; padding: 0.95rem 1.2rem; border-top: 3px solid var(--ink); background: var(--mint); color: var(--ink); font-weight: 600; text-decoration: none; }
-.gh__foot:hover { background: var(--paper-2); }
-.gh__foot:focus-visible { outline: 3px solid var(--violet); outline-offset: -3px; }
-@media (max-width: 30rem) { .gh__row { grid-template-columns: auto minmax(0, 1fr); } .gh__go { color: var(--violet); font: 800 1.2rem/1 var(--font-display); transition: transform 0.15s; }
-.gh__row:hover .gh__go { transform: translate(2px, -2px); }
-@media (prefers-reduced-motion: reduce) { .gh__go { transition: none; } }
+.crew { list-style: none; margin: 0; padding: 0 8px 8px 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.crew__item a { display: grid; justify-items: start; align-content: start; gap: 0.15rem; height: 100%; padding: 1.1rem; color: var(--ink); text-decoration: none; background: var(--paper); border: 3px solid var(--ink); border-radius: var(--radius-lg); box-shadow: 6px 6px 0 var(--ink); transition: transform 0.15s, box-shadow 0.15s; }
+.crew__item:nth-child(odd) a { transform: rotate(-1deg); }
+.crew__item:nth-child(even) a { transform: rotate(0.9deg); }
+.crew__item a:hover { transform: translate(-3px, -3px) rotate(0); box-shadow: 9px 9px 0 var(--ink); }
+.crew__item a:focus-visible { outline: 3px solid var(--violet); outline-offset: 4px; }
+.crew__item img { width: 4.5rem; height: 4.5rem; margin-bottom: 0.7rem; border: 3px solid var(--ink); border-radius: 50%; object-fit: cover; background: var(--paper-2); }
+.crew__item b { max-width: 100%; overflow-wrap: anywhere; font: 800 1.15rem/1.15 var(--font-display); }
+.crew__item span { max-width: 100%; overflow-wrap: anywhere; font: 500 0.88rem/1.3 var(--font-body); opacity: 0.8; }
+.crew__item--you a { background: var(--ink); color: var(--on-ink); box-shadow: 6px 6px 0 var(--pink); }
+.crew__item--you a:hover { box-shadow: 9px 9px 0 var(--pink); }
+.crew__mark { width: 4.5rem; height: 4.5rem; margin-bottom: 0.7rem; color: var(--pink); }
+.crew__item--you b { color: var(--on-ink); }
+@media (prefers-reduced-motion: reduce) { .crew__item a { transition: none; } .crew__item a:hover { transform: none; } }
