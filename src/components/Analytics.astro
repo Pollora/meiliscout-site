@@ -1,0 +1,168 @@
+---
+/**
+ * Google Tag Manager with Consent Mode v2, same design as pollora.dev. Rendered on every page, the
+ * marketing layout and the documentation (through the Starlight Footer override); ConsentBanner goes with it.
+ *
+ * Nothing is stored before the visitor answers: consent defaults to "denied", and only analytics_storage
+ * is ever granted (no ads here). The choice is kept in localStorage for 13 months, the CNIL maximum. Any
+ * element with [data-consent-open] reopens the banner.
+ *
+ * Site events go to the dataLayer and GTM forwards them to GA4, three names only (the tracking plan is
+ * docs/tracking-plan.md): cta_click, copy_code, search. A new conversion is one of them with its own
+ * parameters, not a new event name. Page-level: content_group on every page.
+ *
+ * cta_click: [data-cta="Name"] elements; links into /docs/ and /features/ from the marketing pages; links to
+ * MeiliScout's GitHub, Pollora and AmphiBee from anywhere.
+ * copy_code: the install command of the home page and the copy button of the code blocks of the docs.
+ *
+ * Both scripts are processed by Astro (neither inline nor given variables through define:vars), so that the
+ * Content-Security-Policy of vercel.json lets them run without a hash. The container id is in src/data/analytics.ts.
+ */
+---
+
+<script>
+	import { GTM_ID } from '../data/analytics';
+
+	(function () {
+		var KEY = 'meiliscout-consent';
+		var MAX_AGE = 1000 * 60 * 60 * 24 * 395; // 13 months
+		window.dataLayer = window.dataLayer || [];
+		function gtag() { window.dataLayer.push(arguments); }
+
+		gtag('consent', 'default', {
+			ad_storage: 'denied',
+			ad_user_data: 'denied',
+			ad_personalization: 'denied',
+			analytics_storage: 'denied',
+			wait_for_update: 500,
+		});
+
+		var stored = null;
+		try {
+			var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+			if (raw && Date.now() - raw.at < MAX_AGE) stored = raw.value;
+		} catch (e) {}
+		if (stored === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+
+		// Content group: "Home", "Features", "Docs / Guides"...
+		var parts = location.pathname.split('/').filter(Boolean);
+		var group = 'Other';
+		if (parts.length === 0) group = 'Home';
+		else if (parts[0] === 'features') group = 'Features';
+		else if (parts[0] === 'docs') {
+			var page = parts[1] || '';
+			group = page === '' || page === 'configuration' ? 'Docs / Start here' : /-guide$/.test(page) ? 'Docs / Guides' : 'Docs / Reference';
+		}
+		if (/^404\b/.test(document.title)) group = 'Not found';
+		window.dataLayer.push({ content_group: group });
+
+		// An event recorded on a click that left the previous page is sent now: GA4 batches its hits
+		// and loses those queued right before a navigation.
+		try {
+			var pending = JSON.parse(sessionStorage.getItem('meiliscout-pending-event') || 'null');
+			sessionStorage.removeItem('meiliscout-pending-event');
+			if (pending && pending.event) window.dataLayer.push(pending);
+		} catch (e) {}
+
+		window.meiliscoutConsent = {
+			stored: stored,
+			set: function (value) {
+				try { localStorage.setItem(KEY, JSON.stringify({ value: value, at: Date.now() })); } catch (e) {}
+				gtag('consent', 'update', { analytics_storage: value });
+				this.stored = value;
+			},
+		};
+
+		// GTM loads once the page is up, so it does not compete with the first render. Events pushed before
+		// then wait in the dataLayer and are sent when it arrives.
+		function loadGtm() {
+			if (!/^GTM-[A-Z0-9]+$/.test(GTM_ID) || GTM_ID === 'GTM-XXXXXXX') return;
+			(function (w, d, s, l, i) {
+				w[l] = w[l] || [];
+				w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+				var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+				j.async = true;
+				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+				f.parentNode.insertBefore(j, f);
+			})(window, document, 'script', 'dataLayer', GTM_ID);
+		}
+		function whenIdle() {
+			if ('requestIdleCallback' in window) requestIdleCallback(loadGtm, { timeout: 3000 });
+			else setTimeout(loadGtm, 1500);
+		}
+		if (document.readyState === 'complete') whenIdle();
+		else window.addEventListener('load', whenIdle, { once: true });
+	})();
+</script>
+
+<script>
+	(function () {
+		var push = function (data) { window.dataLayer.push(data); };
+
+		function locationOf(el: Element) {
+			if (el.closest('nav, header')) return 'nav';
+			if (el.closest('footer')) return 'footer';
+			var section = el.closest('section');
+			var heading = section && section.querySelector('h1, h2');
+			return heading ? ((heading as HTMLElement).innerText || heading.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60) : 'page';
+		}
+
+		document.addEventListener('click', function (e) {
+			var target = e.target instanceof Element ? e.target : null;
+			if (!target) return;
+
+			// The install command of the home page
+			var install = target.closest('[data-copy]');
+			if (install) {
+				push({ event: 'copy_code', code_language: 'shell', cta_location: locationOf(install) });
+				return;
+			}
+
+			// Copy buttons of the code blocks of the docs
+			var copy = target.closest('.expressive-code .copy button');
+			if (copy) {
+				var figure = copy.closest('figure');
+				var pre = figure && figure.querySelector('pre');
+				push({ event: 'copy_code', code_language: (pre && pre.getAttribute('data-language')) || 'plain', cta_location: 'docs' });
+				return;
+			}
+
+			// Conversions: explicit [data-cta], docs and features links on the marketing pages, outbound links
+			var marketing = document.body && document.body.hasAttribute('data-site');
+			var outbound: Record<string, string> = { 'github.com/Pollora/MeiliScout': 'GitHub', 'pollora.dev': 'Pollora', 'amphibee.fr': 'AmphiBee' };
+			var link = target.closest('[data-cta], a[href]');
+			if (!link) return;
+			var href = link.getAttribute('href') || '';
+			var name = link.getAttribute('data-cta');
+			if (!name && /^https?:/.test(href) && href.indexOf('meiliscout.pollora.dev') === -1) {
+				for (var key in outbound) if (href.indexOf(key) !== -1) name = outbound[key];
+			}
+			if (!name && marketing && /^\/(docs|features)\//.test(href)) {
+				name = (link.textContent || '').trim().replace(/\s+/g, ' ').replace(/\s*[→↗]$/, '').slice(0, 60);
+			}
+			if (!name) return;
+			var data = { event: 'cta_click', cta_name: name, cta_location: locationOf(link), link_url: href || undefined };
+			// Same-tab navigation: hand the event to the next page
+			var leaves = link.tagName === 'A' && /^(\/(?!\/)|https?:)/.test(href);
+			var me = e as MouseEvent;
+			var newTab = me.metaKey || me.ctrlKey || me.shiftKey || me.button === 1 || (link as HTMLAnchorElement).target === '_blank';
+			if (!leaves || newTab) push(data);
+			else try { sessionStorage.setItem('meiliscout-pending-event', JSON.stringify(data)); } catch (err) { push(data); }
+		}, true);
+
+		// Docs search (Pagefind): one event per settled query
+		var timer: ReturnType<typeof setTimeout>, last = '';
+		document.addEventListener('input', function (e) {
+			var input = e.target;
+			if (!(input instanceof HTMLInputElement) || !input.closest('site-search')) return;
+			clearTimeout(timer);
+			timer = setTimeout(function () {
+				var term = input.value.trim().toLowerCase();
+				if (term.length >= 3 && term !== last) {
+					last = term;
+					push({ event: 'search', search_term: term });
+				}
+			}, 1200);
+		});
+	})();
+</script>

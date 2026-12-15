@@ -6,6 +6,8 @@ import '../styles/tokens.css';
 import '../styles/site.css';
 import logo from '../assets/brand/logo-dark.svg';
 import { features, latestVersion, repo } from '../lib/site';
+import Analytics from '../components/Analytics.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 
 interface Props { title: string; description: string; og: string; schema?: object[] }
 const { title, description, og, schema = [] } = Astro.props;
@@ -37,7 +39,7 @@ const version = await latestVersion();
 	<meta name="twitter:card" content="summary_large_image" />
 	{schema.map((data) => <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', ...data }).replaceAll('<', '\\u003c')} />)}
 </head>
-<body>
+<body data-site>
 	<a class="skip" href="#content">Skip to content</a>
 	<header class="top">
 		<div class="wrap top__in">
@@ -77,11 +79,14 @@ const version = await latestVersion();
 			<div class="foot__bar-links">
 				<a class="foot__mail" href="mailto:support@pollora.dev">support@pollora.dev</a>
 				<a href="/llms.txt">llms.txt</a>
+				<button type="button" class="foot__consent" data-consent-open>Cookie settings</button>
 				<a href="#content">Back to top ↑</a>
 			</div>
 			<p class="foot__legal">{version && <>Latest release {version}. </>}MIT licence. An independent project, not affiliated with Meilisearch.</p>
 		</div>
 		<img class="foot__mark" src={logo.src} alt="" width="1200" height="220" aria-hidden="true" />
 	</footer>
+	<Analytics />
+	<ConsentBanner />
 </body>
 </html>

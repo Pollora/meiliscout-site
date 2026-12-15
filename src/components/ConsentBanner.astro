@@ -1,0 +1,81 @@
+---
+// Consent banner for Analytics: shown until the visitor answers, reopened by any [data-consent-open] element.
+---
+
+<div id="ms-consent" class="ms-consent" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+	<p class="ms-consent__text">
+		We use Google Analytics cookies to see which pages help and what to improve. Nothing is set unless you accept.
+	</p>
+	<div class="ms-consent__actions">
+		<button type="button" class="ms-consent__btn" data-consent="denied">Decline</button>
+		<button type="button" class="ms-consent__btn ms-consent__btn--yes" data-consent="granted">Accept</button>
+	</div>
+</div>
+
+<script>
+	(function () {
+		function init() {
+			var banner = document.getElementById('ms-consent');
+			if (!banner) return;
+			var consent = (window as any).meiliscoutConsent;
+			if (!consent.stored) banner.hidden = false;
+			banner.addEventListener('click', function (e) {
+				var btn = e.target instanceof Element && e.target.closest('[data-consent]');
+				if (!btn) return;
+				consent.set(btn.getAttribute('data-consent'));
+				banner.hidden = true;
+			});
+			document.addEventListener('click', function (e) {
+				if (e.target instanceof Element && e.target.closest('[data-consent-open]')) {
+					e.preventDefault();
+					banner.hidden = false;
+					var focus = banner.querySelector<HTMLElement>('[data-consent="granted"]');
+					if (focus) focus.focus();
+				}
+			});
+		}
+		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+		else init();
+	})();
+</script>
+
+<style is:global>
+	.ms-consent {
+		position: fixed;
+		z-index: 1000;
+		inset-inline: 1rem;
+		bottom: 1rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+		max-width: 36rem;
+		padding: 1.1rem 1.25rem;
+		border: 3px solid var(--pink);
+		border-radius: var(--radius-lg);
+		background: var(--ink);
+		color: var(--on-ink);
+		font: 500 0.92rem/1.5 var(--font-body);
+		box-shadow: 6px 6px 0 var(--violet);
+	}
+	.ms-consent[hidden] { display: none; }
+	.ms-consent__text { flex: 1 1 16rem; margin: 0; color: var(--on-ink-muted); }
+	.ms-consent__actions { display: flex; gap: 0.5rem; margin-inline-start: auto; }
+	.ms-consent__btn {
+		padding: 0.5rem 1.1rem;
+		border: 2px solid var(--line-dark);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--on-ink);
+		font: 700 0.92rem var(--font-display);
+		white-space: nowrap;
+		cursor: pointer;
+	}
+	.ms-consent__btn:hover { border-color: var(--on-ink-muted); }
+	.ms-consent__btn--yes { border-color: var(--pink); background: var(--pink); color: var(--ink); }
+	.ms-consent__btn--yes:hover { background: var(--mint); border-color: var(--mint); }
+	.ms-consent__btn:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+	@media (min-width: 40rem) {
+		.ms-consent { inset-inline: 1.5rem auto; bottom: 1.5rem; }
+	}
+</style>

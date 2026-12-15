@@ -27,6 +27,7 @@ export default defineConfig({
 				'./src/styles/docs.css',
 			],
 			routeMiddleware: './src/routeData.ts',
+			components: { Footer: './src/components/docs/Footer.astro' },
 			plugins: [starlightLlmsTxt({ projectName: 'MeiliScout', description: 'MeiliScout is an open-source WordPress plugin that connects WordPress to Meilisearch: indexing, WP_Query and get_terms(), filterable listings, search suggestions.' })],
 			sidebar: [
 				{ label: 'Start here', items: ['docs', 'docs/configuration'] },

@@ -1,0 +1,14 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import Analytics from '../Analytics.astro';
+import ConsentBanner from '../ConsentBanner.astro';
+---
+<Default {...Astro.props}><slot /></Default>
+<p class="docs-consent"><button type="button" data-consent-open>Cookie settings</button></p>
+<Analytics />
+<ConsentBanner />
+<style>
+	.docs-consent { margin: 0.5rem 0 0; font-size: var(--sl-text-sm); }
+	.docs-consent button { padding: 0; border: 0; background: none; color: var(--sl-color-gray-3); font: inherit; text-decoration: underline; cursor: pointer; }
+	.docs-consent button:hover { color: var(--sl-color-white); }
+</style>
