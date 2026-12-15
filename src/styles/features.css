@@ -33,7 +33,7 @@
 .article aside ul { border-left: 0; display: grid; gap: 0.35rem; }
 .article aside a { border: 2px solid transparent; border-radius: 99px; padding: 0.4rem 1rem; color: var(--text); font-weight: 600; transition: border-color 0.15s ease-out; }
 .article aside a:hover { border-color: var(--ink); }
-.article aside a[aria-current] { background: var(--tone); color: var(--tone-fg); border-color: var(--ink); box-shadow: none; }
+.article[data-tone] aside a[aria-current] { background: var(--tone); color: var(--tone-fg); border-color: var(--ink); box-shadow: none; }
 @media (max-width: 57.99rem) { .article aside ul { grid-auto-flow: column; overflow-x: auto; padding-bottom: 0.4rem; } .article aside a { white-space: nowrap; } }
 
 /* Screenshots */

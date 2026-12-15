@@ -106,7 +106,13 @@ img { max-width: 100%; height: auto; }
 @media (min-width: 58rem) { .article { grid-template-columns: minmax(0, 44rem) 14rem; justify-content: space-between; } }
 .prose h2 { font-size: 1.75rem; margin-top: 2.2em; }
 .prose h2:first-child { margin-top: 0; }
-.prose pre { padding: 1rem 1.2rem; border-radius: var(--radius); overflow-x: auto; background: var(--paper-2) !important; border: 1px solid var(--line); }
+.prose pre { padding: 1rem 1.2rem; border-radius: var(--radius); overflow-x: auto; border: 1px solid var(--line); background: var(--paper-2); }
+/* The code colours follow the visitor's scheme, so the block background must too */
+@media (prefers-color-scheme: dark) { .prose pre { background: var(--ink); } }
+/* The copy button: its colours come from the theme variables, which are missing outside Starlight */
+.prose .expressive-code { --ec-frm-inlBtnFg: var(--ink); --ec-frm-inlBtnBg: var(--ink); --ec-frm-inlBtnBrd: var(--ink); --ec-frm-inlBtnBgIdleOpa: 0.08; --ec-frm-inlBtnBgHoverOrFocusOpa: 0.2; --ec-frm-inlBtnBgActOpa: 0.3; --ec-frm-inlBtnBrdOpa: 0.35; --ec-frm-tooltipSuccessBg: var(--mint); --ec-frm-tooltipSuccessFg: var(--ink); }
+@media (prefers-color-scheme: dark) { .prose .expressive-code { --ec-frm-inlBtnFg: var(--on-ink); --ec-frm-inlBtnBg: var(--on-ink); --ec-frm-inlBtnBrd: var(--on-ink); } }
+.prose .expressive-code .copy button { opacity: 1; }
 .article aside ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
 .article aside a { display: block; padding: 0.3rem 1rem; text-decoration: none; color: var(--muted); }
 .article aside a[aria-current] { color: var(--text); font-weight: 700; box-shadow: inset 3px 0 var(--magenta); }
