@@ -144,8 +144,12 @@
 /* Contribute */
 .give { overflow: hidden; padding-block: clamp(3rem, 6vw, 5rem); }
 .give__grid { display: grid; gap: 2.5rem 4rem; grid-template-columns: minmax(0, 1fr); align-items: center; }
-@media (min-width: 62rem) { .give__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
-.give__mark { display: block; margin-bottom: 1.2rem; color: var(--ink); }
+@media (min-width: 62rem) { .give__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.give__title { --t: clamp(2.2rem, 4.2vw, 3.6rem); display: flex; align-items: center; gap: 1.1rem; }
+.give__title h2 { margin: 0; max-width: none; font-size: var(--t); line-height: 1.02; }
+.give__mark { flex: none; width: calc(var(--t) * 2.04); height: calc(var(--t) * 2.04); color: var(--ink); }
+/* With room in the margin, the logo hangs there and the title does not move */
+@media (min-width: 94rem) { .give__title { margin-left: calc(-1 * (var(--t) * 2.04 + 1.1rem)); } }
 .give__intro p { margin-top: 1.3rem; max-width: 34rem; font-size: clamp(1rem, 1.5vw, 1.15rem); }
 .give__actions { margin-top: 1.3rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1rem; }
 .gh-btn { display: inline-flex; align-items: center; gap: 0.55rem; }
