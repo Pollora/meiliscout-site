@@ -141,30 +141,29 @@ const schema = [
 	<section class="block block--tint give" aria-labelledby="give-title">
 		<div class="wrap give__grid">
 			<div class="give__intro">
-				<h2 class="shout" id="give-title">Built in the open</h2>
-				<p>MeiliScout is MIT-licensed and written in public. A bug report with the steps to reproduce it, a fix, a translation or a clearer paragraph in the docs all help, whatever your size of project.</p>
+				<h2 class="shout" id="give-title">Open an issue.<br />Open a PR.</h2>
+				<p>MeiliScout is MIT-licensed and developed in the open on GitHub. A bug report with the steps to reproduce it, a fix, a translation or a clearer paragraph in the docs: all of it gets reviewed and merged the same way.</p>
 				<div class="give__actions">
-					<a class="btn" href={`${repo}/issues/new`}>Report a bug</a>
-					<a class="btn btn--paper" href={`${repo}/pulls`}>Open a pull request</a>
-					<a class="end__link give__link" href={`${repo}/issues`}>Browse the issues</a>
+					<a class="btn gh-btn" href={`${repo}/pulls`}><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/></svg> Open a pull request</a>
+					<a class="btn btn--paper gh-btn" href={`${repo}/issues/new`}><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg> Report a bug</a>
 				</div>
 			</div>
-			<div>
-				<h3 class="give__count">{contributors.length} people have shipped code</h3>
-				<ul class="crew">
+			<div class="gh" role="group" aria-label="Contributors">
+				<div class="gh__head"><h3>Contributors</h3><span class="gh__count">{contributors.length}</span></div>
+				<ul class="gh__list">
 					{contributors.map((c) => (
-						<li class="crew__item">
-							<a href={c.url} rel="noopener">
-								<img src={`/contributors/${c.login}.png`} alt="" width="72" height="72" loading="lazy" decoding="async" />
-								<b>{c.login}</b>
-								<span>{c.commits} {c.commits === 1 ? 'commit' : 'commits'}</span>
+						<li>
+							<a class="gh__row" href={c.url} rel="noopener">
+								<img src={`/contributors/${c.login}.png`} alt="" width="40" height="40" loading="lazy" decoding="async" />
+								<span class="gh__who"><b>{c.login}</b>{c.name && c.name.toLowerCase() !== c.login.toLowerCase() && <span>{c.name}</span>}</span>
+								{c.prs > 0
+									? <span class="gh__pill gh__pill--merged"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z"/></svg> {c.prs} merged {c.prs === 1 ? 'PR' : 'PRs'}</span>
+									: <span class="gh__pill">{c.commits} {c.commits === 1 ? 'commit' : 'commits'}</span>}
 							</a>
 						</li>
 					))}
-					<li class="crew__item crew__item--you">
-						<a href={`${repo}/pulls`} rel="noopener"><span class="crew__plus" aria-hidden="true">+</span><b>You?</b><span>Your first commit</span></a>
-					</li>
 				</ul>
+				<a class="gh__foot" href={`${repo}/pulls`}><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/></svg> <span>Your name could be on this list. Open a pull request.</span></a>
 			</div>
 		</div>
 	</section>
