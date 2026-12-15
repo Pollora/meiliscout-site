@@ -32,9 +32,13 @@ An event fired just before a page change is kept in `sessionStorage` (`meiliscou
 ## Adding a conversion
 
 1. Add `data-cta="<name>"` to the element (`cta_location` is derived from the page section), or a new `dataLayer.push` in `Analytics.astro`.
-2. In GTM, add a custom event trigger and a GA4 event tag (copy `GA4 - cta_click`), publish.
+2. In GTM, add a custom event trigger and a GA4 event tag (copy `GA4 event - cta_click`), publish.
 3. In GA4, Admin, Events, mark the event as a key event.
 
 ## Checking
 
 GTM Preview on the live site, then GA4 DebugView. Accept the banner first: without consent no event is stored.
+
+## Status (2026-12-15)
+
+Container version 2 published, five custom dimensions registered in GA4. Checked on the live site with a clean browser: banner, GTM and gtag load under the enforced CSP (no violation), `page_view` and `copy_code` reach GA4 after consent. GA4 batches hits, so an event shows a few seconds after the click. Content blockers in a browser stop GTM, so a test browser must have none.
