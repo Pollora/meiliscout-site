@@ -1,6 +1,6 @@
 ---
 title: "Search weights reference"
-description: "How per-field search weights work with Meilisearch federated search."
+description: "How search weights decide what ranks first, with Meilisearch federated search."
 editUrl: https://github.com/Pollora/MeiliScout/edit/main/docs/WEIGHTS.md
 ---
 

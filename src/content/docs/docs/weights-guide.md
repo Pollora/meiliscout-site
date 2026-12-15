@@ -1,6 +1,6 @@
 ---
 title: "Search weights, step by step"
-description: "Tune what a WordPress search finds first, per post type, and test it live."
+description: "Weight every field to decide what ranks first, per post type, and test the ranking live."
 editUrl: https://github.com/Pollora/MeiliScout/edit/main/docs/WEIGHTS_GUIDE.md
 ---
 
