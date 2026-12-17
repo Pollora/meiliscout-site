@@ -55,4 +55,4 @@ The map is [Leaflet](https://leafletjs.com) with [OpenStreetMap](https://www.ope
 
 A map shows up to 1,000 markers: on a larger site, visitors filter first, by brand or by type.
 
-The shops on the screenshots come from a site with 700,690 of them. Data © OpenStreetMap contributors; the brands are not MeiliScout customers.
+The shops on the screenshots come from [a site with 700,690 of them](/features/scale/). Data © OpenStreetMap contributors; the brands are not MeiliScout customers.
