@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 nav: Search weights
 title: You decide what ranks first
 seoTitle: "Search weights for WordPress | MeiliScout"

@@ -32,7 +32,7 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Start here', items: ['docs', 'docs/configuration'] },
 				{ label: 'Guides', items: ['docs/listings-guide', 'docs/suggestions-guide', 'docs/weights-guide'] },
-				{ label: 'Reference', items: ['docs/wp-query', 'docs/term-query', 'docs/listings', 'docs/suggestions', 'docs/weights', 'docs/fields', 'docs/embedders', 'docs/filters'] },
+				{ label: 'Reference', items: ['docs/wp-query', 'docs/term-query', 'docs/listings', 'docs/suggestions', 'docs/weights', 'docs/geo', 'docs/fields', 'docs/embedders', 'docs/filters'] },
 				{ label: 'Changelog', link: 'https://github.com/Pollora/MeiliScout/blob/main/CHANGELOG.md' },
 			],
 		}),
