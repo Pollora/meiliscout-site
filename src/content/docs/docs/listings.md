@@ -98,6 +98,9 @@ A **facet**:
 | `decimals` | `0` | A range's precision |
 | `value` | `'1'` | The meta value a boolean facet counts as yes |
 | `filter_on_move` | `true` | Whether moving a [map](#map) filters on the area it shows. `false`: it only shows where the results are |
+| `icons` | none | A [map](#map)'s markers after a term of their post: `taxonomy`, `urls` (a picture by term slug), `size` (pixels, `32` or `[width, height]`) |
+| `view` | none | Where a [map](#map) opens while nothing filters the listing: `['lat' => 46.6, 'lng' => 2.4, 'zoom' => 6]`. Without it, around its markers |
+| `popup_from_results` | `false` | A click on a result opens its marker's popup on the [map](#map) |
 
 Facets need the posts index in schema 5 (`wp meiliscout status`), which counts a term with its descendants: until a full indexation rebuilds it, listings are served without counts, with the `page` transport.
 
@@ -145,7 +148,49 @@ add_filter('meiliscout/listings/map_tiles', fn (array $tiles) => [
 ]);
 ```
 
-**Popups** show the post's image and title. `meiliscout:popup` hands over a popup's element before it opens, with its marker (`id`, `url`, `title`, `image`, `lat`, `lng`, and `metas`, the listing's `public_metas`); `meiliscout:map` hands over the Leaflet map ([Events](#events)):
+**Icons**: the markers are pins in the listing's accent color. To tell kinds of places apart, pick a taxonomy: each marker gets the class `meiliscout-map__marker--{slug}` of its post's first term in it, and the picture `urls` gives for that term, if any, in place of the pin. The pictures are `size` pixels (`32` by default, or `[width, height]`), their bottom centre on the place, and the popup opens above them:
+
+```php
+'zone' => [
+    'source' => 'geo',
+    'icons' => [
+        'taxonomy' => 'store_type',
+        'urls' => [
+            'shop' => get_theme_file_uri('img/shop.svg'),
+            'warehouse' => get_theme_file_uri('img/warehouse.svg'),
+        ],
+        'size' => [40, 40],
+    ],
+],
+```
+
+The markers then come with their posts' terms: about 40 KB more, compressed, for 1,000 markers. A term without a picture keeps the pin, with its class: `.meiliscout-map__marker--outlet::before { background: #c2410c; }` colors it. A marker's `term` is in `meiliscout:popup` too.
+
+**Opening view**: a map shows all its markers, which on a listing of a whole country is the country. `view` opens it elsewhere while nothing filters the listing, a centre and a zoom (0, the world, to 20); once a value, a range, a search or an area filters it, it shows the markers of the results again, and goes back to its view when the filters are removed. `meiliscout/listings/map_view` works it out for each request, here around the visitor's town, as an IP lookup of the site finds it:
+
+```php
+add_filter('meiliscout/listings/map_view', function (?array $view, ListingDefinition $definition) {
+    $town = my_visitor_town(); // ['lat' => ..., 'lng' => ...] or null
+
+    return $definition->id === 'stores' && $town ? [...$town, 'zoom' => 10] : $view;
+}, 10, 2);
+```
+
+It returns `null` for around the markers. A page a full-page cache keeps shows the view of the visitor it was rendered for: cache such pages by region, or not at all. The editor's preview always shows the markers.
+
+**From the results**: with `'popup_from_results' => true`, a click on a result, anywhere but on one of its links or fields, zooms the map to its marker, out of its group, opens its popup and brings the map into sight; the area that shows it does not filter. Each result is a `li.meiliscout-result` with `data-meiliscout-id`, its post's id. A result whose marker is not on the map (past its `limit`, or without a place) does nothing. Links of a theme's own call `openMarker(id)`, which `meiliscout:map` hands over and which returns whether the map has that marker:
+
+```js
+document.addEventListener( 'meiliscout:map', ( { detail } ) => {
+	document.querySelectorAll( '[data-store]' ).forEach( ( link ) =>
+		link.addEventListener( 'click', () => detail.openMarker( Number( link.dataset.store ) ) )
+	);
+} );
+```
+
+The popup comes from a mouse or a touch: keyboard users reach the result's own link, and the map's markers.
+
+**Popups** show the post's image and title. `meiliscout:popup` hands over a popup's element before it opens, with its marker (`id`, `url`, `title`, `image`, `lat`, `lng`, `term` (with `icons`), and `metas`, the listing's `public_metas`); `meiliscout:map` hands over the Leaflet map ([Events](#events)):
 
 ```js
 document.addEventListener( 'meiliscout:popup', ( { detail } ) => {
@@ -336,7 +381,7 @@ The listing's form sends DOM events, which bubble to the document; `event.detail
 |---|---|---|
 | `meiliscout:change` | `url`, `state` | A state is asked for: its counts and results are on their way |
 | `meiliscout:results` | `url`, `total` | Its results are in place |
-| `meiliscout:map` | `facet`, `map`, `leaflet` | A [map](#map) is drawn, once it comes near the screen: its Leaflet map, and Leaflet |
+| `meiliscout:map` | `facet`, `map`, `leaflet`, `openMarker` | A [map](#map) is drawn, once it comes near the screen: its Leaflet map, Leaflet, and a function opening a post's popup |
 | `meiliscout:popup` | `facet`, `marker`, `popup` | A marker's popup is about to open: its element, to fill |
 
 ```js
@@ -408,9 +453,9 @@ Turn the default look off (Settings › Listings › Default styles, or `meilisc
       a.meiliscout-listing__reset
     fieldset.meiliscout-facet.meiliscout-facet--map[data-facet]  (hidden without JavaScript)
       .meiliscout-map > .meiliscout-map__canvas   (--meiliscout-map-height)
-        .meiliscout-map__marker, .meiliscout-map__cluster, .meiliscout-map__popup (__image, __link)
+        .meiliscout-map__marker (--{term}, --picture > .meiliscout-map__icon), .meiliscout-map__cluster, .meiliscout-map__popup (__image, __link)
     .meiliscout-listing__results              (the router region: role=region, named after its page, tabindex=-1; aria-busy while loading)
-      ul.meiliscout-results > li.meiliscout-result > article.meiliscout-card (__title, __meta, __excerpt)
+      ul.meiliscout-results > li.meiliscout-result[data-meiliscout-id] > article.meiliscout-card (__title, __meta, __excerpt)
       p.meiliscout-results__empty
     nav.meiliscout-pagination > a.meiliscout-pagination__link (__previous, __number, __dots, __next; the current page and the dots without href)
   .meiliscout-listing__faq                  (a router region)
@@ -616,6 +661,7 @@ wp meiliscout check-listings --skip-http --format=json
 | `meiliscout/listings/load_styles` | Whether the default look is loaded (default: Settings › Listings › Default styles, on) |
 | `meiliscout/listings/theme_colors` | The default look's colors by token (`accent`, `accent-contrast`, `text`, `muted`, `background`, `border`): any CSS color |
 | `meiliscout/listings/map_tiles` | A map's tiles: `url`, `attribution`, `maxZoom` (default: OpenStreetMap's) |
+| `meiliscout/listings/map_view` | Where a map opens while nothing filters the listing (`lat`, `lng`, `zoom`, or `null` for around its markers), with the `ListingDefinition` |
 | `meiliscout/listings/seo_view` | A listing's `SeoView` (indexable, canonical, adjacent pages, the rule's fields), with its `ListingResult` |
 | `meiliscout/listings/seo_adapter` | The `Adapter` writing the view through the SEO plugin in use |
 | `meiliscout/listings/structured_data` | The structured data of an indexable view (`ItemList`, `FAQPage`, `BreadcrumbList`), `[]` for none |
