@@ -1,5 +1,5 @@
 ---
-order: 8
+order: 9
 nav: Admin and CLI
 title: An admin that tells you what is happening
 seoTitle: "Meilisearch admin and WP-CLI for WordPress | MeiliScout"

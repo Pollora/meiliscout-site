@@ -6,7 +6,7 @@ editUrl: https://github.com/Pollora/MeiliScout/edit/main/docs/TERM_QUERY.md
 
 MeiliScout answers a `get_terms()` call (`WP_Term_Query`) from the taxonomies index when the call asks for it (`'use_meilisearch' => true`) or when the settings cover it (Settings › Queries › Term queries). It returns what MySQL would have returned: the same terms, in the same order, in the same shape, down to the array keys.
 
-**Translate or fall back**, as for [WP_Query](/docs/wp-query/): every argument is translated faithfully, or the whole query runs on MySQL and the reason is recorded.
+**Translate or fall back**, as for [WP_Query](/docs/wp-query/): every argument is translated exactly, or the whole query runs on MySQL and the reason is recorded.
 
 ```php
 $query = new WP_Term_Query([

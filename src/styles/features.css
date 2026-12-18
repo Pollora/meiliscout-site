@@ -74,3 +74,7 @@
 	.gallery-band .gallery--pair .shot:not(.shot--phone) { grid-column: 1; }
 	.gallery-band .gallery--pair .shot--phone { grid-column: 2; max-width: 22rem; }
 }
+.prose table { width: 100%; margin: 1.5rem 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.prose th, .prose td { padding: .7rem 1rem .7rem 0; border-bottom: 1px solid var(--ink); text-align: left; vertical-align: top; }
+.prose thead th { border-bottom-width: 3px; }
+.prose td:not(:first-child) { font-weight: 700; }

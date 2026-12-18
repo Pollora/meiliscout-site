@@ -11,7 +11,7 @@ docLabel: Build a listing step by step
 
 ## Facets that count themselves
 
-Taxonomies, custom fields, numeric ranges, dates, booleans and authors become facets. Meilisearch counts them, and the visitor's browser asks it directly, with a token that can only search the listing's posts.
+Taxonomies, custom fields, numeric ranges, dates, booleans and authors become facets, and places [a map](/features/map/). Meilisearch counts them, and the visitor's browser asks it directly, with a token that can only search the listing's posts.
 
 ## In the editor or in code
 

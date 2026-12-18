@@ -1,45 +1,45 @@
 ---
-// A listing to play with, in the browser, on sample data: it shows what a MeiliScout listing does
+// A listing to play with, in the browser, on real shops (src/data/shops.ts): it shows what a MeiliScout listing does
 // (live counts, one URL per view), it is not connected to a Meilisearch.
-import { projects, types, sectors, years } from '../data/projects';
+import { shops, types, regions, wheelchair } from '../data/shops';
 ---
 <figure class="play" data-play>
-	<div class="play__url"><span>URL of this view</span><output data-url>/projects/</output></div>
+	<div class="play__url"><span>URL of this view</span><output data-url>/shops/</output></div>
 	<div class="play__body">
 		<form class="play__facets" data-form>
-			<label class="play__search"><span class="sr">Search the projects</span><input type="search" name="q" placeholder="Search projects" autocomplete="off" /></label>
-			{[['type', 'Type', types], ['sector', 'Sector', sectors]].map(([key, label, values]) => (
+			<label class="play__search"><span class="sr">Search the shops</span><input type="search" name="q" placeholder="Search shops" autocomplete="off" /></label>
+			{([['type', 'Type', types], ['region', 'Region', regions]] as const).map(([key, label, values]) => (
 				<fieldset>
-					<legend>{label as string}</legend>
-					{(values as string[]).map((v) => <label><input type="checkbox" name={key as string} value={v} /><span>{v}</span><small data-count={`${key}:${v}`}>{projects.filter((p) => p[key as 'type' | 'sector'] === v).length}</small></label>)}
+					<legend>{label}</legend>
+					{values.map((v) => <label><input type="checkbox" name={key} value={v} /><span>{v}</span><small data-count={`${key}:${v}`}>{shops.filter((shop) => shop[key] === v).length}</small></label>)}
 				</fieldset>
 			))}
-			<fieldset class="play__years">
-				<legend>Year</legend>
-				{years.map((y) => <label><input type="checkbox" name="year" value={y} /><span>{y}</span></label>)}
+			<fieldset class="play__inline">
+				<legend>Wheelchair access</legend>
+				{wheelchair.map((v) => <label><input type="checkbox" name="wheelchair" value={v} /><span>{v}</span></label>)}
 			</fieldset>
 		</form>
 		<div class="play__results">
-			<p class="play__total" aria-live="polite"><strong data-total>{projects.length}</strong> projects</p>
+			<p class="play__total" aria-live="polite"><strong data-total>{shops.length}</strong> of {shops.length} shops</p>
 			<ul data-list>
-				{projects.map((p) => <li data-title={p.title} data-type={p.type} data-sector={p.sector} data-year={p.year}><b>{p.title}</b><span>{p.type}, {p.sector}, {p.year}</span></li>)}
+				{shops.map((shop) => <li data-title={shop.name} data-type={shop.type} data-region={shop.region} data-wheelchair={shop.wheelchair}><b>{shop.name}</b><span>{shop.type}. {shop.town}, {shop.region}</span></li>)}
 			</ul>
-			<p data-empty hidden>No project matches. <button type="button" data-reset>Clear the filters</button></p>
+			<p data-empty hidden>No shop matches. <button type="button" data-reset>Clear the filters</button></p>
 		</div>
 	</div>
-	<figcaption>Try it. This example runs in your browser on made-up projects.</figcaption>
+	<figcaption>Try it. This example runs in your browser. Twelve real shops, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>: an example, not MeiliScout customers.</figcaption>
 </figure>
 <script>
 	const root = document.querySelector<HTMLElement>('[data-play]')!;
 	const form = root.querySelector<HTMLFormElement>('[data-form]')!;
 	const items = [...root.querySelectorAll<HTMLLIElement>('[data-list] li')];
-	const slug = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+	const slug = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 	function update() {
 		const data = new FormData(form);
 		const chosen = (key: string) => data.getAll(key) as string[];
 		const q = String(data.get('q') ?? '').trim().toLowerCase();
-		const state = { type: chosen('type'), sector: chosen('sector'), year: chosen('year') };
+		const state = { type: chosen('type'), region: chosen('region'), wheelchair: chosen('wheelchair') };
 		const matches = (li: HTMLLIElement, except?: string) =>
 			li.dataset.title!.toLowerCase().includes(q) &&
 			Object.entries(state).every(([key, values]) => key === except || !values.length || values.includes(li.dataset[key]!));
@@ -56,11 +56,11 @@ import { projects, types, sectors, years } from '../data/projects';
 		// The type goes in the path, the rest in the query string, values sorted
 		const path = state.type.length ? `type-${state.type.map(slug).sort().join(',')}/` : '';
 		const query = [
-			state.sector.length && `sector=${[...state.sector].sort().join(',')}`,
-			state.year.length && `year=${[...state.year].sort().join(',')}`,
+			state.region.length && `region=${state.region.map(slug).sort().join(',')}`,
+			state.wheelchair.length && `wheelchair=${state.wheelchair.map(slug).sort().join(',')}`,
 			q && `q=${encodeURIComponent(q)}`,
 		].filter(Boolean).join('&');
-		root.querySelector('[data-url]')!.textContent = `/projects/${path}${query ? `?${query}` : ''}`;
+		root.querySelector('[data-url]')!.textContent = `/shops/${path}${query ? `?${query}` : ''}`;
 	}
 
 	form.addEventListener('input', update);

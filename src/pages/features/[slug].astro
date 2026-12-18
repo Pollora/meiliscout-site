@@ -18,10 +18,12 @@ const prev = pages[at - 1];
 const next = pages[at + 1];
 const shots: Record<string, [string, string][]> = {
 	listings: [['listings-php-listing.jpg', 'A filterable listing with facets and result cards'], ['listings-editor-listing-settings.jpg', 'The Filterable listing block in the WordPress block editor'], ['listings-mobile-filters.jpg', 'The listing filters in a sheet on a phone']],
+	map: [['listings-map-listing.jpg', 'The 775 shops of one brand: the filters, the map with its groups of markers and the results'], ['listings-map-area.jpg', 'The map moved to Paris: the results and the counts are those of the area'], ['listings-editor-map-facet.jpg', 'The map facet and its settings in the WordPress block editor']],
 	relevance: [['admin-search-weights.jpg', 'Search weights per field, with a live test']],
 	'search-suggestions': [['autosuggest-desktop.jpg', 'Search suggestions under a WordPress search field'], ['autosuggest-sheet.png', 'Suggestions in a full-screen sheet on a phone']],
 	indexing: [['setup-content.jpg', 'The setup assistant: choosing what to index'], ['admin-content-fields.jpg', 'Custom fields selected for indexing']],
 	admin: [['admin-overview.jpg', 'The MeiliScout overview screen'], ['admin-search-preview.jpg', 'The search preview screen']],
+	scale: [['listings-php-listing.jpg', 'A listing of 700,690 shops with the count of each region and type'], ['listings-map-listing.jpg', 'The 775 shops of one brand on the map, grouped'], ['admin-overview.jpg', 'The MeiliScout overview with 700,000 documents indexed']],
 	'wp-query': [['admin-settings-realtime-queries.jpg', 'The Queries settings: which WordPress queries Meilisearch answers']],
 };
 // Only the screenshots that exist: a missing one must not leave an empty band
