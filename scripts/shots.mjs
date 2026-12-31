@@ -1,4 +1,4 @@
-// Screenshots of the plugin in English, from the 700,000 shops that the meiliscout-demo repository installs.
+// Screenshots of the plugin in English, from a local demo of 700,000 shops.
 // node scripts/shots.mjs <playwright dir> [name pattern]
 import { openDemo } from './demo-browser.mjs';
 
