@@ -49,6 +49,6 @@ wp meiliscout index --chunk-size=50000
 - A map shows up to 1,000 markers. Filter first, by brand for example, to see every place.
 - MeiliScout counts up to 10,000 results by default. We raised *Maximum results per query* to count them all.
 
-Measured in December 2026 with Meilisearch 1.57, PHP 8.4 and MariaDB 11, on an Intel Core Ultra 7 258V with 32 GB of memory. The scripts are in the `meiliscout-demo` repository.
+Measured in December 2026 with Meilisearch 1.57, PHP 8.4 and MariaDB 11, on an Intel Core Ultra 7 258V with 32 GB of memory.
 
 Data: [Base Nationale des Commerces Ouverte](https://www.data.gouv.fr/datasets/base-nationale-des-commerces-ouverte), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL. The brands are in the data; they are not MeiliScout customers.
