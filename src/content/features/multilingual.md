@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 8
 nav: Multilingual
 title: Meilisearch on Polylang and WPML sites
 seoTitle: "Meilisearch for Polylang and WPML | MeiliScout"

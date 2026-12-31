@@ -65,6 +65,7 @@
 .facts li { border-top: 3px solid var(--ink); padding-block: 1.2rem; font-size: 1.15rem; }
 .facts li:last-child { border-top: 0; }
 .facts li > b { display: block; font: 800 clamp(1.5rem, 2.8vw, 2.2rem)/1.15 var(--font-display); }
+.facts li a:not(.btn) { color: inherit; }
 .phone { width: min(100%, 17rem); justify-self: center; }
 .phone img { border: 4px solid var(--ink) !important; box-shadow: 12px 12px 0 var(--ink); }
 
@@ -85,8 +86,8 @@
 }
 
 .tiles { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.1rem; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 40rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 64rem) { .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tile { grid-column: span 2; } .tile:nth-child(1), .tile:nth-child(2) { grid-column: span 3; } }
+@media (min-width: 40rem) and (max-width: 63.99rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 64rem) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } }
 .tile a { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; height: 100%; min-height: 12rem; padding: 1.4rem; border: 3px solid var(--ink); border-radius: var(--radius-lg); text-decoration: none; color: var(--ink); transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
 .tile a:hover { transform: translate(-6px, -6px); box-shadow: 6px 6px 0 var(--ink); }
 .tile b { font: 800 clamp(1.6rem, 2.6vw, 2.3rem)/1.1 var(--font-display); }

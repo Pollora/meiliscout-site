@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 7
 nav: Hybrid search
 title: Search by meaning, not only by keywords
 seoTitle: "WordPress semantic and hybrid search | MeiliScout"

@@ -20,6 +20,7 @@ const pages = {
 	'LISTINGS.md': ['listings', 'Listings reference', 'Every option of the filterable listings: facets, URLs, SEO, languages, markup and styles.'],
 	'AUTOSUGGEST.md': ['suggestions', 'Suggestions reference', 'Every option of the search suggestions: sources, templates, tokens and transports.'],
 	'WEIGHTS.md': ['weights', 'Search weights reference', 'How search weights decide what ranks first, with Meilisearch federated search.'],
+	'GEO.md': ['geo', 'Posts with a place', 'Query WordPress posts by distance or inside a map area with Meilisearch, and declare the places a listing shows on a map.'],
 	'FIELDS.md': ['fields', 'Custom fields by name', 'ACF, Meta Box and WooCommerce fields shown by their names, and how to declare your own.'],
 	'EMBEDDERS.md': ['embedders', 'Embedders and hybrid search', 'Semantic and hybrid search in WordPress with Meilisearch embedders.'],
 	'FILTERS.md': ['filters', 'Filters', 'The WordPress hooks of MeiliScout, from what is indexed to the search parameters sent.'],

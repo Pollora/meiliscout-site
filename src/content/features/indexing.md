@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 nav: Indexing
 title: An index that keeps up with your content
 seoTitle: "Index WordPress content in Meilisearch | MeiliScout"

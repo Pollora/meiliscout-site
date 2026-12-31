@@ -23,6 +23,6 @@ Or download the zip of the [latest release](https://github.com/Pollora/MeiliScou
 ## Where to go next
 
 - [Configuration](/docs/configuration/): connect, index, serve queries, deploy.
-- [Build a filterable listing](/docs/listings-guide/).
+- [Build a filterable listing](/docs/listings-guide/), [with a map](/docs/listings-guide/#41-a-map-of-the-results).
 - [Add search suggestions](/docs/suggestions-guide/).
 - [What WP_Query arguments are served](/docs/wp-query/).

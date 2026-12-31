@@ -54,7 +54,7 @@ img { max-width: 100%; height: auto; }
 .play label small { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
 .play input, .fall input { accent-color: var(--magenta); }
 .play__search input { width: 100%; font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius); }
-.play__years label { display: inline-flex; margin-right: 0.7rem; }
+.play__inline label { display: inline-flex; margin-right: 0.7rem; }
 .play__results { padding: 1rem; min-width: 0; }
 .play__total { margin: 0 0 0.75rem; }
 .play__results ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.6rem; height: 24rem; overflow-y: auto; align-content: start; grid-auto-rows: max-content; }

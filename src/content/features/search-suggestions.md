@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 nav: Suggestions
 title: Instant search suggestions for WordPress
 seoTitle: "WordPress instant search autocomplete | MeiliScout"

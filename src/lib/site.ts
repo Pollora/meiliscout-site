@@ -13,4 +13,4 @@ export const latestVersion = () =>
 		.catch(() => null));
 
 /** The colour of each feature, by its order: the home tiles and the feature pages share it. */
-export const tones = ['pink', 'mint', 'violet', 'ink', 'mint', 'ink', 'pink', 'violet'];
+export const tones = ['pink', 'mint', 'pink', 'violet', 'ink', 'mint', 'ink', 'pink', 'violet'];
